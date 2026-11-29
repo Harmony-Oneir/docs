@@ -8,7 +8,7 @@ PROJECT=${PROJECT:-/project}        # исходники приложения
 OUT=${OUT:-/out}                    # куда сложить готовые пакеты (если смонтировано)
 SDK_MIRROR=${SDK_MIRROR:-https://repo.huaweicloud.com/openharmony/os}
 
-SDK=""; SDK_URL=""; SDK_DIR=""
+SDK=""; SDK_URL=""; SDK_DIR=""; FULL=0
 KEY=""; MODULE=""; PRODUCT="default"; MODE="release"
 INSTALL=1; PRE_CMD=""; EXTRA=()
 
@@ -20,6 +20,9 @@ cat <<'EOF'
   --sdk ИМЯ        имя набора в томе /sdk. Если его там нет и имя похоже на
                    выпуск (6.1-Release, 6.0-Release, 5.1.0-Release ...),
                    открытый набор скачается сам и останется в томе.
+  --full          полный набор (с системными интерфейсами) вместо открытого:
+                   берётся последняя успешная ежедневная сборка ветки
+                   OpenHarmony-ИМЯ и хранится в томе как ИМЯ-full.
   --sdk-url АДРЕС  взять архив .tar.gz по своему адресу (например, полный
                    набор с ежедневных сборок); сохраняется под именем из --sdk.
   --sdk-dir ПУТЬ   готовый распакованный набор (каталог с ets/ js/ toolchains/).
@@ -51,6 +54,7 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --sdk)        SDK=$2; shift 2 ;;
     --sdk-url)    SDK_URL=$2; shift 2 ;;
+    --full)       FULL=1; shift ;;
     --sdk-dir)    SDK_DIR=$2; shift 2 ;;
     --key)        KEY=$2; shift 2 ;;
     --module)     MODULE=$2; shift 2 ;;
@@ -73,7 +77,7 @@ done
 fetch_sdk() {  # $1 — адрес архива, $2 — каталог назначения
   local url=$1 dest=$2 tmp
   tmp=$(mktemp -d "$SDK_ROOT/.tmp.XXXXXX")
-  log "Скачиваю набор: $url (около 2,5 ГБ, берём только часть для Linux)"
+  log "Скачиваю набор: $url (несколько ГБ, берём только часть для Linux)"
   curl -fL --retry 3 "$url" | tar -xz -C "$tmp" --wildcards '*linux/*.zip' \
     || { rm -rf "$tmp"; die "не удалось скачать или распаковать $url"; }
   mkdir -p "$tmp/unpacked"
@@ -83,8 +87,37 @@ fetch_sdk() {  # $1 — адрес архива, $2 — каталог назн�
   done
   [ -d "$tmp/unpacked/ets" ] && [ -d "$tmp/unpacked/toolchains" ] \
     || { rm -rf "$tmp"; die "в архиве нет ets/ и toolchains/ — это не набор разработчика"; }
+  # В tsconfig.json компилятора стоят запятые перед закрывающими скобками.
+  # Строгие разборщики JSON (в том числе скрипты проектов) на этом падают — убираем.
+  local ts="$tmp/unpacked/ets/build-tools/ets-loader/tsconfig.json"
+  if [ -f "$ts" ]; then cp "$ts" "$ts.orig"; perl -0pi -e 's/,(\s*[\]}])/$1/g' "$ts"; fi
   rm -rf "$dest"; mv "$tmp/unpacked" "$dest"; rm -rf "$tmp"
 }
+
+full_sdk_url() {  # $1 — выпуск, например 7.0-Release; печатает адрес архива
+  local now from body
+  now=$(date +%Y%m%d%H%M%S); from=$(date -d '-30 days' +%Y%m%d%H%M%S)
+  body='{"pageNum":1,"pageSize":1000,"startTime":"'$from'","endTime":"'$now'","projectName":"openharmony","branch":"OpenHarmony-'$1'","component":"","deviceLevel":"","hardwareBoard":"","buildStatus":"success","buildFailReason":"","testResult":""}'
+  curl -fsS -m 90 -H 'Content-Type: application/json' -d "$body" \
+       http://dcp.openharmony.cn/api/daily_build/build/tasks \
+  | COMP="ohos-sdk-full_$1" node -e '
+      let d = ""; process.stdin.on("data", c => d += c).on("end", () => {
+        const list = (JSON.parse(d).data || {}).dailyBuildVos || [];
+        const hit = list.filter(p => p.component === process.env.COMP && p.obsPath)
+                        .sort((a, b) => String(b.buildStartTime).localeCompare(String(a.buildStartTime)))[0];
+        if (!hit) process.exit(1);
+        console.log("https://cidownload.openharmony.cn/" + hit.obsPath);
+      });'
+}
+
+if [ "$FULL" = 1 ] && [ -n "$SDK" ] && [ -z "$SDK_DIR" ]; then
+  if [ ! -d "$SDK_ROOT/$SDK-full/ets" ] && [ -z "$SDK_URL" ]; then
+    log "Ищу последнюю ежедневную сборку полного набора для ветки OpenHarmony-$SDK"
+    SDK_URL=$(full_sdk_url "$SDK") \
+      || die "за последние 30 дней нет успешной сборки ohos-sdk-full_$SDK (ветка OpenHarmony-$SDK)"
+  fi
+  SDK=$SDK-full
+fi
 
 if [ -n "$SDK_DIR" ]; then
   SDK_PATH=$SDK_DIR
