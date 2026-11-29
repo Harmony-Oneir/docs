@@ -3,7 +3,9 @@
 
 ```bash
 cd hap-builder
-docker build -t hap-builder .
+docker build -t hap-builder \
+  --build-arg CLT_VERSION=26.0.0.621 \
+  --build-arg NODE_VERSION=22.14.0 .
 
 docker run --rm -it \
   -v ohos-sdk:/sdk \
