@@ -106,13 +106,20 @@ fi
 [ -d "$SDK_PATH/ets" ] && [ -d "$SDK_PATH/toolchains" ] \
   || die "в $SDK_PATH нет ets/ и toolchains/"
 
-# hvigor ждёт раскладку <корень>/default/openharmony/{ets,js,toolchains,...}
-mkdir -p /tmp/ohsdk/default
+# Проекты HarmonyOS ищут набор в $DEVECO_SDK_HOME/default/openharmony/{ets,js,...},
+# проекты OpenHarmony — в $OHOS_BASE_SDK_HOME/<версия API>/{ets,js,...}.
+# Готовим обе раскладки ссылками на один и тот же набор.
+pkg_field() { grep -o "\"$1\"[^,}]*" "$SDK_PATH/ets/oh-uni-package.json" | cut -d'"' -f4 | head -1 || true; }
+API=$(pkg_field apiVersion); API=${API%%.*}
+FULL=$(pkg_field version)
+mkdir -p /tmp/ohsdk/default /tmp/ohsdk-base
 ln -sfn "$SDK_PATH" /tmp/ohsdk/default/openharmony
-export DEVECO_SDK_HOME=/tmp/ohsdk HM_SDK_HOME=/tmp/ohsdk OHOS_SDK_PATH=$SDK_PATH
-unset OHOS_BASE_SDK_HOME
+for v in "$API" "$API.0.0" "$(echo "$FULL" | cut -d. -f1-3)"; do
+  [ -n "$v" ] && ln -sfn "$SDK_PATH" "/tmp/ohsdk-base/$v"
+done
+export DEVECO_SDK_HOME=/tmp/ohsdk HM_SDK_HOME=/tmp/ohsdk
+export OHOS_BASE_SDK_HOME=/tmp/ohsdk-base OHOS_SDK_PATH=$SDK_PATH
 
-API=$(grep -o '"apiVersion"[^,}]*' "$SDK_PATH/ets/oh-uni-package.json" | grep -o '[0-9]\+' | head -1 || true)
 log "Набор: $SDK_PATH (API ${API:-?})"
 
 # -------------------------------------------------------------- ключ ----
