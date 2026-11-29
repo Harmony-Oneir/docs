@@ -1,1 +1,127 @@
 
+
+# SceneBoard: TODO по NAPI-модулям
+
+## P0 — без этого SceneBoard не стартует
+
+### ArkUI и анимации (часть `ace_engine`, частично `arkui_napi`)
+- [ ] `arkui.UIContext`, `arkui.StateManagement`, `arkui.node`, `arkui.modifier` — контекст UI, состояние, узлы и модификаторы компонентов
+- [ ] `arkui.componentUtils`, `arkui.componentSnapshot`, `arkui.inspector`, `arkui.drawableDescriptor` — размеры компонентов, снимок компонента, инспектор, описание рисуемых ресурсов
+- [ ] `arkui.dragController`, `arkui.performanceMonitor`, `arkui.advanced.Dialog` — перетаскивание, мониторинг производительности, готовые диалоги
+- [ ] `curves`, `animator`, `matrix4` — кривые анимации, аниматор, матрицы преобразований
+- [ ] `router`, `prompt`, `promptAction` — переходы между страницами, всплывающие сообщения и диалоги
+- [ ] `measure`, `font`, `mediaquery` — измерение текста, регистрация шрифтов, медиазапросы (адаптация к размеру экрана)
+- [ ] `@system.app`, `@system.router`, `@system.curves`, `@system.matrix4`, `@ohos.app` — устаревшие псевдонимы тех же модулей
+
+### Окна, экраны, сессии (часть `window_manager`, частично собрано)
+- [ ] `sceneSessionManager` — управление сессиями окон (ядро SceneBoard)
+- [ ] `screenSessionManager` — сессии экранов на стороне SceneBoard
+- [ ] `sessionManagerService` — регистрация SessionManagerService у посредника (SA 4606)
+- [ ] `transactionManager` — синхронные транзакции RS для анимаций окон
+- [ ] `window`, `display`, `screen` — окна, экраны, режимы
+
+### Модель приложений (часть `ability_runtime`, частично есть)
+- [ ] `app.ability.UIAbility`, `app.ability.ServiceExtensionAbility`, `app.ability.AbilityStage` — базовые классы ability, расширения и стадии модуля
+- [ ] `app.ability.UIExtensionAbility` — UI-расширения (встраиваемые окна других приложений)
+- [ ] `app.ability.AbilityConstant`, `app.ability.ConfigurationConstant`, `app.ability.contextConstant`, `app.ability.wantConstant` — константы
+- [ ] `app.ability.abilityManager`, `app.ability.appManager`, `app.ability.missionManager`, `app.ability.application` — управление ability, процессами, задачами (недавние), контекст приложения
+- [ ] `app.ability.wantAgent` — отложенные действия (кнопки в уведомлениях)
+
+### Пакеты (часть `bundle_framework`)
+- [ ] `bundle.bundleManager`, `bundle.launcherBundleManager` — информация о приложениях, список для рабочего стола
+- [ ] `bundle.bundleMonitor` — события установки и удаления приложений
+- [ ] `bundle.bundleResourceManager` — иконки и подписи приложений
+- [ ] `bundle` — старый API пакетов
+
+### Ресурсы, язык, конфигурация
+- [ ] `resourceManager` — ресурсы HAP: строки, картинки, макеты (часть `resource_management`)
+- [ ] `i18n`, `intl` — язык, регион, форматы дат и чисел (часть `i18n`; нужны и конфиги `/etc/ohos_locale_config/*.xml`, их отсутствие уже видно в логах)
+- [ ] `configPolicy` — пути к конфигам продукта (часть `config_policy`)
+- [ ] `deviceInfo`, `systemparameter`, `systemParameterEnhance` — сведения об устройстве, системные параметры (часть `init`)
+- [ ] `uiAppearance` — тема (светлая/тёмная), размер шрифта (часть `ui_appearance`)
+
+### Данные и события
+- [ ] `settings` — системные настройки через `settingsdata` (часть `settings_data`; нужен также HAP `com.ohos.settingsdata`)
+- [ ] `data.preferences`, `data.relationalStore`, `data.storage` — локальное хранение (часть `relational_store` / `preferences`)
+- [ ] `data.dataShare`, `data.dataSharePredicates` — обмен данными между приложениями (часть `data_share`)
+- [ ] `commonEvent`, `commonEventManager` — системные события (часть `common_event_service`, служба есть)
+- [ ] `account.osAccount` — пользователи (часть `os_account`, служба есть)
+- [ ] `events.emitter` — внутренняя шина событий (часть `eventhandler`)
+
+### Язык и рантайм (часть `ets_utils`, `ets_runtime`, `ipc`)
+- [ ] `util` и `util.ArrayList`/`HashMap`/`HashSet`/`LinkedList`/`List`/`Queue`/`Stack`/`json` — утилиты и контейнеры
+- [ ] `buffer`, `process`, `taskpool`, `worker`, `arkts.collections`, `convertxml` — буферы, процесс, пул задач, потоки, разделяемые коллекции, разбор XML
+- [ ] `rpc` — IPC из ArkTS
+- [ ] `hilog` — логирование
+
+### Графика ArkTS
+- [ ] `graphics.drawing`, `graphics.text` — рисование и текст (часть `graphic_2d`)
+- [ ] `effectKit` — размытие и цветовые эффекты (часть `graphic_2d`)
+- [ ] `graphics.displaySync` — синхронизация с частотой кадров (часть `graphic_2d`)
+- [ ] `multimedia.image` — изображения: иконки, обои (часть `image_framework`)
+- [ ] `libhgmnapi.z.so` — управление частотой кадров (HGM) из `graphic_2d`
+
+### Нативный код самого SceneBoard (из его исходников, сейчас только ARM)
+- [ ] `libeffectrender.so` под `x86_64`
+- [ ] `libmultimodalinput.so` под `x86_64`
+
+## P1 — нужно для работающей оболочки
+
+### Ввод (часть `input`)
+- [ ] `multimodalInput.keyEvent`, `keyCode`, `mouseEvent`, `touchEvent`, `gestureEvent`, `pointer` — события клавиатуры, мыши, касаний, жестов, курсор
+- [ ] `multimodalInput.inputMonitor`, `inputConsumer`, `shortKey` — перехват ввода, горячие клавиши
+- [ ] `inputMethod` — метод ввода (клавиатура на экране, IME)
+- [ ] `pasteboard` — буфер обмена
+
+### Питание и экран блокировки
+- [ ] `power`, `runningLock`, `brightness` — состояние питания, удержание экрана, яркость (часть `power_manager`, `display_manager`)
+- [ ] `batteryInfo`, `charger`, `thermal` — батарея, зарядка, температура (части `battery_manager`, `thermal_manager`)
+- [ ] `screenLock` — экран блокировки (часть `screenlock_mgr`)
+- [ ] `userIAM.userAuth` — разблокировка PIN/биометрией (часть `user_auth_framework`)
+
+### Оболочка
+- [ ] `wallpaper` — обои рабочего стола (часть `wallpaper_mgr`)
+- [ ] `notificationManager`, `notificationSubscribe` — центр уведомлений (часть `distributed_notification_service`)
+- [ ] `app.form.formHost`, `app.form.formInfo`, `app.form.FormExtensionAbility` — виджеты на рабочем столе (часть `form_fwk`)
+- [ ] `bundle.shortcutManager`, `bundle.installer` — ярлыки, установка и удаление из оболочки
+- [ ] `systemDateTime`, `systemTimer` — время в строке состояния, таймеры (часть `time_service`)
+- [ ] `abilityAccessCtrl` — проверка и запрос прав (часть `access_token`)
+- [ ] `accessibility`, `accessibility.config` — специальные возможности (часть `accessibility`)
+- [ ] `application.uriPermissionManager`, `application.DataShareExtensionAbility` — права на URI, провайдер данных
+
+### Файлы и отладка
+- [ ] `file.fs`, `file.fileuri`, `fileio`, `zlib` — файлы, URI, архивы (части `file_api`, `app_file_service`)
+- [ ] `hiSysEvent`, `hiTraceMeter`, `hiTraceChain`, `hidebug` — системные события, трассировка, отладка
+- [ ] `sensor`, `vibrator` — датчики (поворот), вибрация
+
+## P2 — значки и функции, можно отложить
+
+### Сеть и связь (строка состояния, пункт управления)
+- [ ] `net.connection`, `net.http`, `net.sharing`, `net.statistics` — сеть, HTTP, точка доступа, статистика трафика
+- [ ] `wifiManager` — Wi‑Fi
+- [ ] `bluetooth.access`, `bluetooth.connection`, `bluetooth.constant`, `bluetooth.a2dp`, `bluetooth.hfp`, `bluetooth.hid` — Bluetooth
+- [ ] `telephony.call`, `telephony.data`, `telephony.observer`, `telephony.radio`, `telephony.sim` — сотовая связь (на ноутбуке не нужна)
+- [ ] `nfc.controller` — NFC
+- [ ] `geoLocationManager` — геолокация
+
+### Медиа
+- [ ] `multimedia.audio`, `multimedia.media`, `multimedia.systemSoundManager` — звук, медиа, системные звуки
+- [ ] `multimedia.avsession`, `multimedia.avCastPicker`, `multimedia.avCastPickerParam` — управление воспроизведением, вывод на другие устройства
+- [ ] `multimedia.camera` — камера (переключатели в пункте управления)
+
+### Прочее
+- [ ] `resourceschedule.usageStatistics`, `resourceschedule.workScheduler`, `WorkSchedulerExtensionAbility` — статистика использования, фоновые задачи
+- [ ] `distributedDeviceManager`, `account.distributedAccount` — распределённые устройства и аккаунт
+- [ ] `enterprise.adminManager` — корпоративное управление (EDM)
+- [ ] `security.cryptoFramework` — криптография
+- [ ] `data.unifiedDataChannel`, `data.uniformTypeDescriptor` — единый канал данных (перетаскивание между приложениями)
+- [ ] `pluginComponent` — встраиваемые компоненты
+- [ ] `graphics.uiEffect` — эффекты UI
+- [ ] `app.ability.InsightIntentExecutor`, `ability.featureAbility` — намерения, старая FA-модель
+
+### Вероятно, нет в открытом OpenHarmony (проверить)
+- [ ] `pcService.statusBar` — строка состояния режима ПК
+- [ ] `fusionsearchclient` — поиск
+- [ ] `displayengine.displayengine_napi` — движок отображения
+- [ ] `distributedHardware.mechanicManager`
+- [ ] `file.keyManager`
