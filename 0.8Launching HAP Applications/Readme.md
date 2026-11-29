@@ -12,9 +12,9 @@
 8. `appspawn` — когда AppMgr (501) решает запустить приложение, он просит appspawn создать процесс: fork от заранее прогретого процесса, настройка uid, sandbox и namespace, загрузка рантайма. Без него AMS найдёт лаунчер, но процесс не поднимется.
 9. `resource_management` — TODO
 10. `bm`, `aa` — TODO
-11. `window_manager` — TODO
-12. `SceneBoard` 
-13. `ArkUI` — TODO
+11. `ArkUI` — TODO
+12. `window_manager` — TODO
+13. `SceneBoard` 
 14. `multimodalinput`
     
 ...
