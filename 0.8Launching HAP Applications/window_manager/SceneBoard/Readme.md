@@ -14,3 +14,13 @@ SceneBoard является графической оболочкой систе
 cd foundation/window 
 git clone -b OpenHarmony-7.0-Release --depth 1 https://gitcode.com/openharmony/window_scene_board
 ```
+
+Сборка из [контейнера](https://github.com/Harmony-Oneir/docs/tree/main/02.Build%20environment/HAP%20assembly) :
+
+```bash
+docker run --rm -it \
+  -v ohos-sdk:/sdk \
+  -v /mnt/ohos/OpenHarmony7 \
+  -e PROJECT=/mnt/ohos/OpenHarmony7/foundation/window/window_scene_board \
+  hap-builder --sdk 7.0-Release --shell
+```
