@@ -14,3 +14,5 @@ ArkUI использует NAPI двумя способами:
 > В журнале сборки могут присутствовать ошибки от ESLint. Пример ошибки: `203:1   error  Expected indentation of 2 spaces but found 4    indent`
 > Откуда они в сборке: на шаге `third_party/jsframework:gen_snapshot` сборочный скрипт копирует исходники старого JS-фреймворка (jsframework, движок для приложений на  JS, модель FA) в `out/`, прогоняет на них ESLint и тесты, а потом собирает снапшот. Код в jsframework написан с отступом 4 пробела, а конфиг ESLint ждёт 2. Отсюда  сотни «ошибок» на каждую строку.
 > **На сборку они не влияют**
+
+Перед сборкой примените патч [0001-js_accessibility_manager-build-without-web.patch](https://github.com/Harmony-Oneir/oneir_patches/tree/main/arkui_ace_engine).
