@@ -16,5 +16,5 @@ ArkUI использует NAPI двумя способами:
 > **На сборку они не влияют**
 
 Перед сборкой примените следующие патчи:
-[0001-js_accessibility_manager-build-without-web.patch](https://github.com/Harmony-Oneir/oneir_patches/tree/main/arkui_ace_engine)
-[0002-ace_translate_manager-build-without-web.patch](https://github.com/Harmony-Oneir/oneir_patches/blob/main/arkui_ace_engine/0002-ace_translate_manager-build-without-web.patch)
+* [0001-js_accessibility_manager-build-without-web.patch](https://github.com/Harmony-Oneir/oneir_patches/tree/main/arkui_ace_engine)
+* [0002-ace_translate_manager-build-without-web.patch](https://github.com/Harmony-Oneir/oneir_patches/blob/main/arkui_ace_engine/0002-ace_translate_manager-build-without-web.patch)
