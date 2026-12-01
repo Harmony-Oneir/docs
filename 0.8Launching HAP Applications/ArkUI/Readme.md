@@ -18,3 +18,6 @@ ArkUI использует NAPI двумя способами:
 Перед сборкой примените следующие патчи:
 * [0001-js_accessibility_manager-build-without-web.patch](https://github.com/Harmony-Oneir/oneir_patches/tree/main/arkui_ace_engine)
 * [0002-ace_translate_manager-build-without-web.patch](https://github.com/Harmony-Oneir/oneir_patches/blob/main/arkui_ace_engine/0002-ace_translate_manager-build-without-web.patch)
+
+
+ArkUI на устройстве не запускается как отдельная служба. Это библиотека, которая загружается внутрь процесса каждого приложения с интерфейсом и работает там. Единственная служба ArkUI — это `ui_service`. Она нужна для межпроцессных вещей вроде системных диалогов, к основной работе отношения не имеет.
