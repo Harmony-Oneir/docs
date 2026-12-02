@@ -141,4 +141,4 @@ hilog -x | grep -E 'C03f00|AppSpawn' | grep -v HDC_LOG | tail -50
 Строки `C03f00/ArkCompiler: remove js pandafile by vm destruct, file: libarkui.components.*` сразу после старта appspawn нормальны: так штатно завершается preload-VM. Это не падение. Отличить одно от другого можно по шагу 1: pid тот же, kick идёт.
 
 
-Если все перечисленные пункты соответствуют норме, можно собрать тесты командой `./make.sh ace_engine_tests` в контейнере.
+Если все перечисленные пункты соответствуют норме, можно собрать тесты командой `./make.sh ace_engine_tests` в контейнере. В системе тесты должны быть размещены по пути `system/bin/tests/ace/util_test` и `system/bin/tests/ace/geometry_test`.
