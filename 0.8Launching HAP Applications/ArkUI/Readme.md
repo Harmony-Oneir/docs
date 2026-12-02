@@ -97,3 +97,48 @@ ArkUI на устройстве не запускается как отдель�
 Проверка зависимостей образа (`NEEDED`) его не видит: это файл данных, а не библиотека. ARK стартует,
 но при первом же исполнении байткода берёт из пустой таблицы точку входа `AsmInterpreterEntry` и вызывает
 адрес 0.
+
+
+
+# Проверка ArkUI
+
+1. `appspawn` жив и не перезапускается
+
+```bash
+H "pidof appspawn"
+H "begetctl dump_service appspawn | head -30"
+H "dmesg | grep -E 'APPSPAWN|appspawn' | tail -10"
+```
+Норма:
+* pid стабилен между вызовами;
+* в dmesg регулярно идут `appspawn_kickdog` ... App kick, значит watchdog жив;
+* нет строк с signal или exit.
+
+2. Библиотеки ArkUI и Ark-рантайма в адресном пространстве
+
+```bash
+cat /proc/\$(pidof appspawn)/maps | grep -oE '/system/lib64/[^ ]*(libace_compatible|libark_jsruntime|stub\.an)[^ ]*' | sort -u
+```
+
+Норма:
+```bash
+/system/lib64/platformsdk/libace_compatible.z.so
+/system/lib64/platformsdk/libark_jsruntime.so
+```
+
+Если какой-то из этих двух библиотек нет, preload ArkUI не прошёл. Смотрите hilog из шага 3.
+Полный список того, что подгружено:
+```bash
+cat /proc/\$(pidof appspawn)/maps | awk '{print \$6}' | grep -E '\.so|\.abc|\.an' | sort -u
+```
+
+3. Preload в hilog
+
+```bash
+hilog -x | grep -E 'C03f00|AppSpawn' | grep -v HDC_LOG | tail -50
+```
+
+Строки `C03f00/ArkCompiler: remove js pandafile by vm destruct, file: libarkui.components.*` сразу после старта appspawn нормальны: так штатно завершается preload-VM. Это не падение. Отличить одно от другого можно по шагу 1: pid тот же, kick идёт.
+
+
+Если все перечисленные пункты соответствуют норме, можно собрать тесты командой `./make.sh ace_engine_tests` в контейнере.
