@@ -101,3 +101,17 @@ python3 add-oneir-trust.py /mnt/ohos/OpenHarmony7 ~/keys/oneir
 awk '/BEGIN CERT/{n++} n==1' ~/keys/oneir/app-release.cer \
   | openssl x509 -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':'
 ```
+
+# Подписать SceneBoard 
+
+Что бы собрать подписанный SceneBoard запустите команду сборки с переданным путем к ключу:
+
+```
+docker run --rm -it \
+  -v ohos-sdk:/sdk \
+  -v ~/keys:/keys:ro \
+  -v $TREE/foundation/window/window_scene_board:/project \
+  -v $PWD/out:/out \
+  hap-builder --sdk 7.0-Release --full --key oneir --module pc_sceneboard \
+    --pre 'node hvigor/update-sdk-interface.js $OHOS_SDK_PATH'
+```
