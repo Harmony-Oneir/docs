@@ -55,3 +55,26 @@ TREE=/mnt/ohos/OpenHarmony7 bash gen-oneir-keys.sh ~/keys/oneir
     ├── profile-ca.cer        # промежуточный CA профилей
     └── profile-release.cer   # цепочка: ключ профилей → CA профилей → корень
 ```
+
+
+### Профиль `sceneboard.p7b`
+
+Шаблон из `autosign` был адаптирован под конкретные требования `SceneBoard`:
+
+* **Тип профиля:** `release` (список UDID устройств не требуется).
+* **Bundle Name:** `com.ohos.sceneboard`.
+* **APL:** `system_core`.
+* **App Feature:** `hos_system_app`.
+* **Сертификация:** `distribution-certificate` содержит сертификат `oneir-app`, поэтому профиль действителен только для HAP, подписанных этим ключом.
+
+#### Распределение файлов и данных
+
+| Ресурс | Куда помещается / Куда идёт | Примечание |
+|---|---|---|
+| `oneir.p12`, `app-release.cer`, `sceneboard.p7b`, `sign.conf` | В `hap-builder` | Используется ключ `--key oneir` |
+| `ca/root-ca.cer` | В `trusted_root_ca.json` в образе | Корневой сертификат доверия |
+| `app-release.cer`, `ca/profile-release.cer` | В `trusted_apps_sources.json` | Источники доверенных приложений |
+| **Отпечаток SHA-256** (из вывода скрипта) | В `install_list_capability.json` | Для привязки привилегий к приложению |
+
+**Важное примечание:**
+Данный профиль создан под один конкретный пакет. Для других системных приложений повторно генерировать ключи не требуется: достаточно создать новый `.p7b` с соответствующим `bundle-name`, используя команду `sign-profile`.
