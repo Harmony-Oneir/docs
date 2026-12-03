@@ -94,3 +94,10 @@ TREE=/mnt/ohos/OpenHarmony7 bash gen-oneir-keys.sh ~/keys/oneir
 ```
 python3 add-oneir-trust.py /mnt/ohos/OpenHarmony7 ~/keys/oneir
 ```
+
+В файле [install_list_capability.json](https://github.com/Harmony-Oneir/productdefine/blob/main/preinstall-config/install_list_capability.json) необходимо записать актуальный `app_signature`. Его можно получить командой:
+
+```bash
+awk '/BEGIN CERT/{n++} n==1' ~/keys/oneir/app-release.cer \
+  | openssl x509 -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':'
+```
