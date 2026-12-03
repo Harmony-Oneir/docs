@@ -25,3 +25,14 @@ docker run --rm -it \
 >>> Скопировано в /out
 
 ```
+
+Установить SceneBoard в систему может только `BMS` опираясь на список предустановленных приложений (см. детали в [preinstall-config](https://github.com/Harmony-Oneir/productdefine/blob/main/preinstall-config/Readme.md)).
+
+# цифровая подпись
+На устройстве лежит список доверенных корней: `/system/etc/security/trusted_root_ca.json`, в дереве он в `base/security/appverify/.../config/`. При установке BMS проверяет, что цепочка сертификата HAP и профиля (`.p7b`) приводит к одному из этих корней.
+
+Что приложению разрешено, определяет профиль (`.p7b`), а не ключ: `apl` (`normal`, `system_basic` или `system_core`), app-feature: `hos_system_app`, разрешённые ACL и `bundle-name`. Профиль подписывается ключом издателя профилей, поэтому прописать себе `system_core` может только тот, у кого есть этот ключ.
+
+Отпечаток `app_signature` в `install_list_capability.json` дополнительно связывает привилегии предустановки с конкретным сертификатом.
+
+
