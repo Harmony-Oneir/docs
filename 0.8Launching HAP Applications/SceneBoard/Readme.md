@@ -40,3 +40,18 @@ docker run --rm -it \
 ```bash
 TREE=/mnt/ohos/OpenHarmony7 bash gen-oneir-keys.sh ~/keys/oneir
 ```
+
+Команда складывает все файлы в `~/keys/oneir/`:
+```
+~/keys/oneir/
+├── oneir.p12                 # хранилище всех пяти закрытых ключей
+├── app-release.cer           # цепочка: ключ приложения → CA приложений → корень
+├── sceneboard-profile.json   # профиль SceneBoard до подписи
+├── sceneboard.p7b            # подписанный профиль
+├── sign.conf                 # alias и пароли для hap-builder
+└── ca/
+    ├── root-ca.cer           # корень oneir
+    ├── app-ca.cer            # промежуточный CA приложений
+    ├── profile-ca.cer        # промежуточный CA профилей
+    └── profile-release.cer   # цепочка: ключ профилей → CA профилей → корень
+```
