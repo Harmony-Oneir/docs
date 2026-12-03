@@ -107,6 +107,7 @@ awk '/BEGIN CERT/{n++} n==1' ~/keys/oneir/app-release.cer \
 Что бы собрать подписанный SceneBoard запустите команду сборки с переданным путем к ключу:
 
 ```
+TREE=/mnt/ohos/OpenHarmony7/
 docker run --rm -it \
   -v ohos-sdk:/sdk \
   -v ~/keys:/keys:ro \
