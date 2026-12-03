@@ -89,3 +89,8 @@ TREE=/mnt/ohos/OpenHarmony7 bash gen-oneir-keys.sh ~/keys/oneir
 /system/etc/security/trusted_root_ca.json      # корни, к которым должна сходиться цепочка
 /system/etc/security/trusted_apps_sources.json # какие издатели профилей и приложений допустимы
 ```
+Дописать oneir в списко доверенных сертификатов (файл [add-oneir-trust.py](https://github.com/Harmony-Oneir/oneir/blob/main/add-oneir-trust.py)):
+
+```
+python3 add-oneir-trust.py /mnt/ohos/OpenHarmony7 ~/keys/oneir
+```
