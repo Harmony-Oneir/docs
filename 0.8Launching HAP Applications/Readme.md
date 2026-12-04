@@ -14,7 +14,8 @@
 10. `bm`, `aa` — консольные утилиты для работы с приложениями.
 11. `ArkUI` — фреймворк интерфейса.
 12. `window_manager` — TODO
-13. `SceneBoard` 
-14. `multimodalinput`
+13. `SceneBoard`
+14. `NAPI` — TODO
+15. `multimodalinput`
     
 ...
