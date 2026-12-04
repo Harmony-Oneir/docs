@@ -106,7 +106,7 @@ awk '/BEGIN CERT/{n++} n==1' ~/keys/oneir/app-release.cer \
 
 Что бы собрать подписанный SceneBoard запустите команду сборки с переданным путем к ключу:
 
-```
+```bash
 TREE=/mnt/ohos/OpenHarmony7/
 docker run --rm -it \
   -v ohos-sdk:/sdk \
@@ -119,6 +119,13 @@ docker run --rm -it \
 
 Инструмент для ручной подписи:
 
-```
+```bash
 TOOL=$(find /mnt/ohos/OpenHarmont7/developtools/hapsigner -name 'hap-sign-tool*.jar' | head -1)
+```
+
+Проверка подписи:
+
+```bash
+HAP=out/pc_sceneboard-default-signed.hap
+java -jar $TOOL verify-app -inFile $HAP -outCertChain /tmp/sb-chain.cer -outProfile /tmp/sb-profile.p7b
 ```
