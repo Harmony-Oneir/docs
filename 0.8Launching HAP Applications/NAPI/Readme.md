@@ -16,11 +16,11 @@ NAPI — это механизм вызова нативного кода из A
 - [x] `@system.app`, `@system.router`, `@system.curves`, `@system.matrix4`, `@ohos.app` — устаревшие псевдонимы тех же модулей *(После сборки ArkUI)*
 
 ### Окна, экраны, сессии (часть `window_manager`, частично собрано)
-- [ ] `sceneSessionManager` — управление сессиями окон (ядро SceneBoard)
-- [ ] `screenSessionManager` — сессии экранов на стороне SceneBoard
-- [ ] `sessionManagerService` — регистрация SessionManagerService у посредника (SA 4606)
-- [ ] `transactionManager` — синхронные транзакции RS для анимаций окон
-- [ ] `window`, `display`, `screen` — окна, экраны, режимы
+- [x] `sceneSessionManager` — управление сессиями окон (ядро SceneBoard) *(После сборки ArkUI)*
+- [x] `screenSessionManager` — сессии экранов на стороне SceneBoard *(После сборки ArkUI)*
+- [x] `sessionManagerService` — регистрация SessionManagerService у посредника (SA 4606) *(После сборки ArkUI)*
+- [x] `transactionManager` — синхронные транзакции RS для анимаций окон *(После сборки ArkUI)*
+- [x] `window`, `display`, `screen` — окна, экраны, режимы *(После сборки ArkUI)*
 
 ### Модель приложений (часть `ability_runtime`, частично есть)
 - [ ] `app.ability.UIAbility`, `app.ability.ServiceExtensionAbility`, `app.ability.AbilityStage` — базовые классы ability, расширения и стадии модуля
