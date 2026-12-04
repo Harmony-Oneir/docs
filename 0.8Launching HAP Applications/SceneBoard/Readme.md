@@ -116,3 +116,9 @@ docker run --rm -it \
   hap-builder --sdk 7.0-Release --full --key oneir --module pc_sceneboard \
     --pre 'node hvigor/update-sdk-interface.js $OHOS_SDK_PATH'
 ```
+
+Инструмент для ручной подписи:
+
+```
+TOOL=$(find /mnt/ohos/OpenHarmont7/developtools/hapsigner -name 'hap-sign-tool*.jar' | head -1)
+```
