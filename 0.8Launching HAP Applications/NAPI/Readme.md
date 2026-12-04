@@ -10,7 +10,7 @@ NAPI — это механизм вызова нативного кода из A
 - [x] `arkui.UIContext`, `arkui.StateManagement`, `arkui.node`, `arkui.modifier` — контекст UI, состояние, узлы и модификаторы компонентов *(После сборки ArkUI)*
 - [x] `arkui.componentUtils`, `arkui.componentSnapshot`, `arkui.inspector`, `arkui.drawableDescriptor` — размеры компонентов, снимок компонента, инспектор, описание рисуемых ресурсов *(После сборки ArkUI)*
 - [x] `arkui.dragController`, `arkui.performanceMonitor`, `arkui.advanced.Dialog` — перетаскивание, мониторинг производительности, готовые диалоги *(После сборки ArkUI)*
-- [ ] `curves`, `animator`, `matrix4` — кривые анимации, аниматор, матрицы преобразований 
+- [x] `curves`, `animator`, `matrix4` — кривые анимации, аниматор, матрицы преобразований ([Animations](https://github.com/Harmony-Oneir/docs/tree/main/0.8Launching%20HAP%20Applications/NAPI/Animations))
 - [x] `router`, `prompt`, `promptAction` — переходы между страницами, всплывающие сообщения и диалоги *(После сборки ArkUI)*
 - [x] `measure`, `font`, `mediaquery` — измерение текста, регистрация шрифтов, медиазапросы (адаптация к размеру экрана) *(После сборки ArkUI)*
 - [x] `@system.app`, `@system.router`, `@system.curves`, `@system.matrix4`, `@ohos.app` — устаревшие псевдонимы тех же модулей *(После сборки ArkUI)*
