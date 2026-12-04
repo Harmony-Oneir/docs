@@ -8,10 +8,10 @@ NAPI — это механизм вызова нативного кода из A
 
 ### ArkUI и анимации (часть `ace_engine`, частично `arkui_napi`)
 - [ ] `arkui.UIContext`, `arkui.StateManagement`, `arkui.node`, `arkui.modifier` — контекст UI, состояние, узлы и модификаторы компонентов
-- [ ] `arkui.componentUtils`, `arkui.componentSnapshot`, `arkui.inspector`, `arkui.drawableDescriptor` — размеры компонентов, снимок компонента, инспектор, описание рисуемых ресурсов
+- [x] `arkui.componentUtils`, `arkui.componentSnapshot`, `arkui.inspector`, `arkui.drawableDescriptor` — размеры компонентов, снимок компонента, инспектор, описание рисуемых ресурсов (После сборки ArkUI)
 - [ ] `arkui.dragController`, `arkui.performanceMonitor`, `arkui.advanced.Dialog` — перетаскивание, мониторинг производительности, готовые диалоги
 - [ ] `curves`, `animator`, `matrix4` — кривые анимации, аниматор, матрицы преобразований
-- [ ] `router`, `prompt`, `promptAction` — переходы между страницами, всплывающие сообщения и диалоги
+- [x] `router`, `prompt`, `promptAction` — переходы между страницами, всплывающие сообщения и диалоги (После сборки ArkUI)
 - [ ] `measure`, `font`, `mediaquery` — измерение текста, регистрация шрифтов, медиазапросы (адаптация к размеру экрана)
 - [ ] `@system.app`, `@system.router`, `@system.curves`, `@system.matrix4`, `@ohos.app` — устаревшие псевдонимы тех же модулей
 
