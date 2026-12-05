@@ -29,11 +29,11 @@ NAPI — это механизм вызова нативного кода из A
 - [x] `app.ability.abilityManager`, `app.ability.appManager`, `app.ability.missionManager`, `app.ability.application` — управление ability, процессами, задачами (недавние), контекст приложения
 - [x] `app.ability.wantAgent` — отложенные действия (кнопки в уведомлениях)
 
-### Пакеты (часть `bundle_framework`)
-- [ ] `bundle.bundleManager`, `bundle.launcherBundleManager` — информация о приложениях, список для рабочего стола
-- [ ] `bundle.bundleMonitor` — события установки и удаления приложений
-- [ ] `bundle.bundleResourceManager` — иконки и подписи приложений
-- [ ] `bundle` — старый API пакетов
+### Пакеты (часть `bundle_framework`) [bundle_napi](https://github.com/Harmony-Oneir/docs/tree/main/0.8Launching%20HAP%20Applications/NAPI/bundle_napi)
+- [x] `bundle.bundleManager`, `bundle.launcherBundleManager` — информация о приложениях, список для рабочего стола
+- [x] `bundle.bundleMonitor` — события установки и удаления приложений
+- [x] `bundle.bundleResourceManager` — иконки и подписи приложений
+- [x] `bundle` — старый API пакетов
 
 ### Ресурсы, язык, конфигурация
 - [ ] `resourceManager` — ресурсы HAP: строки, картинки, макеты (часть `resource_management`)
