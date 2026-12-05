@@ -81,15 +81,15 @@ NAPI — это механизм вызова нативного кода из A
 - [ ] `screenLock` — экран блокировки (часть `screenlock_mgr`)
 - [ ] `userIAM.userAuth` — разблокировка PIN/биометрией (часть `user_auth_framework`)
 
-### Оболочка
-- [ ] `wallpaper` — обои рабочего стола (часть `wallpaper_mgr`)
-- [ ] `notificationManager`, `notificationSubscribe` — центр уведомлений (часть `distributed_notification_service`)
-- [ ] `app.form.formHost`, `app.form.formInfo`, `app.form.FormExtensionAbility` — виджеты на рабочем столе (часть `form_fwk`)
-- [ ] `bundle.shortcutManager`, `bundle.installer` — ярлыки, установка и удаление из оболочки
-- [ ] `systemDateTime`, `systemTimer` — время в строке состояния, таймеры (часть `time_service`)
-- [ ] `abilityAccessCtrl` — проверка и запрос прав (часть `access_token`)
-- [ ] `accessibility`, `accessibility.config` — специальные возможности (часть `accessibility`)
-- [ ] `application.uriPermissionManager`, `application.DataShareExtensionAbility` — права на URI, провайдер данных
+### Оболочка [shell_napi](https://github.com/Harmony-Oneir/docs/tree/main/0.8Launching%20HAP%20Applications/NAPI/shell_napi)
+- [x] `wallpaper` — обои рабочего стола (часть `wallpaper_mgr`)
+- [x] `notificationManager`, `notificationSubscribe` — центр уведомлений (часть `distributed_notification_service`)
+- [x] `app.form.formHost`, `app.form.formInfo`, `app.form.FormExtensionAbility` — виджеты на рабочем столе (часть `form_fwk`)
+- [x] `bundle.shortcutManager`, `bundle.installer` — ярлыки, установка и удаление из оболочки
+- [x] `systemDateTime`, `systemTimer` — время в строке состояния, таймеры (часть `time_service`)
+- [x] `abilityAccessCtrl` — проверка и запрос прав (часть `access_token`)
+- [x] `accessibility`, `accessibility.config` — специальные возможности (часть `accessibility`)
+- [x] `application.uriPermissionManager`, `application.DataShareExtensionAbility` — права на URI, провайдер данных
 
 ### Файлы и отладка
 - [ ] `file.fs`, `file.fileuri`, `fileio`, `zlib` — файлы, URI, архивы (части `file_api`, `app_file_service`)
