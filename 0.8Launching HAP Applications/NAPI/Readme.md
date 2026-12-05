@@ -69,11 +69,11 @@ NAPI — это механизм вызова нативного кода из A
 
 ## P1 — нужно для работающей оболочки
 
-### Ввод (часть `input`)
-- [ ] `multimodalInput.keyEvent`, `keyCode`, `mouseEvent`, `touchEvent`, `gestureEvent`, `pointer` — события клавиатуры, мыши, касаний, жестов, курсор
-- [ ] `multimodalInput.inputMonitor`, `inputConsumer`, `shortKey` — перехват ввода, горячие клавиши
-- [ ] `inputMethod` — метод ввода (клавиатура на экране, IME)
-- [ ] `pasteboard` — буфер обмена
+### Ввод (часть `input`) [input_napi](https://github.com/Harmony-Oneir/docs/tree/main/0.8Launching%20HAP%20Applications/NAPI/input_napi)
+- [x] `multimodalInput.keyEvent`, `keyCode`, `mouseEvent`, `touchEvent`, `gestureEvent`, `pointer` — события клавиатуры, мыши, касаний, жестов, курсор
+- [x] `multimodalInput.inputMonitor`, `inputConsumer`, `shortKey` — перехват ввода, горячие клавиши
+- [x] `inputMethod` — метод ввода (клавиатура на экране, IME)
+- [x] `pasteboard` — буфер обмена
 
 ### Питание и экран блокировки [power_napi](https://github.com/Harmony-Oneir/docs/tree/main/0.8Launching%20HAP%20Applications/NAPI/power_napi)
 - [x] `power`, `runningLock`, `brightness` — состояние питания, удержание экрана, яркость (часть `power_manager`, `display_manager`)
