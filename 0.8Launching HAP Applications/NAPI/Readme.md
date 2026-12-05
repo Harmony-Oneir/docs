@@ -42,13 +42,13 @@ NAPI — это механизм вызова нативного кода из A
 - [x] `deviceInfo`, `systemparameter`, `systemParameterEnhance` — сведения об устройстве, системные параметры (часть `init`)
 - [x] `uiAppearance` — тема (светлая/тёмная), размер шрифта (часть `ui_appearance`)
 
-### Данные и события
-- [ ] `settings` — системные настройки через `settingsdata` (часть `settings_data`; нужен также HAP `com.ohos.settingsdata`)
-- [ ] `data.preferences`, `data.relationalStore`, `data.storage` — локальное хранение (часть `relational_store` / `preferences`)
-- [ ] `data.dataShare`, `data.dataSharePredicates` — обмен данными между приложениями (часть `data_share`)
-- [ ] `commonEvent`, `commonEventManager` — системные события (часть `common_event_service`, служба есть)
-- [ ] `account.osAccount` — пользователи (часть `os_account`, служба есть)
-- [ ] `events.emitter` — внутренняя шина событий (часть `eventhandler`)
+### Данные и события [data-napi](https://github.com/Harmony-Oneir/docs/tree/main/0.8Launching%20HAP%20Applications/NAPI/data-napi)
+- [x] `settings` — системные настройки через `settingsdata` (часть `settings_data`; нужен также HAP `com.ohos.settingsdata`)
+- [x] `data.preferences`, `data.relationalStore`, `data.storage` — локальное хранение (часть `relational_store` / `preferences`)
+- [x] `data.dataShare`, `data.dataSharePredicates` — обмен данными между приложениями (часть `data_share`)
+- [x] `commonEvent`, `commonEventManager` — системные события (часть `common_event_service`, служба есть)
+- [x] `account.osAccount` — пользователи (часть `os_account`, служба есть)
+- [x] `events.emitter` — внутренняя шина событий (часть `eventhandler`)
 
 ### Язык и рантайм (часть `ets_utils`, `ets_runtime`, `ipc`)
 - [ ] `util` и `util.ArrayList`/`HashMap`/`HashSet`/`LinkedList`/`List`/`Queue`/`Stack`/`json` — утилиты и контейнеры
