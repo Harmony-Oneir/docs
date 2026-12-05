@@ -50,11 +50,11 @@ NAPI — это механизм вызова нативного кода из A
 - [x] `account.osAccount` — пользователи (часть `os_account`, служба есть)
 - [x] `events.emitter` — внутренняя шина событий (часть `eventhandler`)
 
-### Язык и рантайм (часть `ets_utils`, `ets_runtime`, `ipc`)
-- [ ] `util` и `util.ArrayList`/`HashMap`/`HashSet`/`LinkedList`/`List`/`Queue`/`Stack`/`json` — утилиты и контейнеры
-- [ ] `buffer`, `process`, `taskpool`, `worker`, `arkts.collections`, `convertxml` — буферы, процесс, пул задач, потоки, разделяемые коллекции, разбор XML
-- [ ] `rpc` — IPC из ArkTS
-- [ ] `hilog` — логирование
+### Язык и рантайм (часть `ets_utils`, `ets_runtime`, `ipc`) [runtime_napi](https://github.com/Harmony-Oneir/docs/tree/main/0.8Launching%20HAP%20Applications/NAPI/runtime_napi)
+- [x] `util` и `util.ArrayList`/`HashMap`/`HashSet`/`LinkedList`/`List`/`Queue`/`Stack`/`json` — утилиты и контейнеры
+- [x] `buffer`, `process`, `taskpool`, `worker`, `arkts.collections`, `convertxml` — буферы, процесс, пул задач, потоки, разделяемые коллекции, разбор XML
+- [x] `rpc` — IPC из ArkTS
+- [x] `hilog` — логирование
 
 ### Графика ArkTS
 - [ ] `graphics.drawing`, `graphics.text` — рисование и текст (часть `graphic_2d`)
