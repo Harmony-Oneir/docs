@@ -107,10 +107,10 @@ NAPI — это механизм вызова нативного кода из A
 - [x] `nfc.controller` — NFC
 - [x] `geoLocationManager` — геолокация
 
-### Медиа
-- [ ] `multimedia.audio`, `multimedia.media`, `multimedia.systemSoundManager` — звук, медиа, системные звуки
-- [ ] `multimedia.avsession`, `multimedia.avCastPicker`, `multimedia.avCastPickerParam` — управление воспроизведением, вывод на другие устройства
-- [ ] `multimedia.camera` — камера (переключатели в пункте управления)
+### Медиа [media_napi](https://github.com/Harmony-Oneir/docs/tree/main/0.8Launching%20HAP%20Applications/NAPI/media_napi)
+- [x] `multimedia.audio`, `multimedia.media`, `multimedia.systemSoundManager` — звук, медиа, системные звуки
+- [x] `multimedia.avsession`, `multimedia.avCastPicker`, `multimedia.avCastPickerParam` — управление воспроизведением, вывод на другие устройства
+- [x] `multimedia.camera` — камера (переключатели в пункте управления)
 
 ### Прочее
 - [ ] `resourceschedule.usageStatistics`, `resourceschedule.workScheduler`, `WorkSchedulerExtensionAbility` — статистика использования, фоновые задачи
