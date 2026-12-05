@@ -75,11 +75,11 @@ NAPI — это механизм вызова нативного кода из A
 - [ ] `inputMethod` — метод ввода (клавиатура на экране, IME)
 - [ ] `pasteboard` — буфер обмена
 
-### Питание и экран блокировки
-- [ ] `power`, `runningLock`, `brightness` — состояние питания, удержание экрана, яркость (часть `power_manager`, `display_manager`)
-- [ ] `batteryInfo`, `charger`, `thermal` — батарея, зарядка, температура (части `battery_manager`, `thermal_manager`)
-- [ ] `screenLock` — экран блокировки (часть `screenlock_mgr`)
-- [ ] `userIAM.userAuth` — разблокировка PIN/биометрией (часть `user_auth_framework`)
+### Питание и экран блокировки [power_napi](https://github.com/Harmony-Oneir/docs/tree/main/0.8Launching%20HAP%20Applications/NAPI/power_napi)
+- [x] `power`, `runningLock`, `brightness` — состояние питания, удержание экрана, яркость (часть `power_manager`, `display_manager`)
+- [x] `batteryInfo`, `charger`, `thermal` — батарея, зарядка, температура (части `battery_manager`, `thermal_manager`)
+- [x] `screenLock` — экран блокировки (часть `screenlock_mgr`)
+- [x] `userIAM.userAuth` — разблокировка PIN/биометрией (часть `user_auth_framework`)
 
 ### Оболочка [shell_napi](https://github.com/Harmony-Oneir/docs/tree/main/0.8Launching%20HAP%20Applications/NAPI/shell_napi)
 - [x] `wallpaper` — обои рабочего стола (часть `wallpaper_mgr`)
