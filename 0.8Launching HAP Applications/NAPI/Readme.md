@@ -92,9 +92,10 @@ NAPI — это механизм вызова нативного кода из A
 - [x] `application.uriPermissionManager`, `application.DataShareExtensionAbility` — права на URI, провайдер данных
 
 ### Файлы и отладка [files_debug_napi](https://github.com/Harmony-Oneir/docs/tree/main/0.8Launching%20HAP%20Applications/NAPI/files_debug_napi)
-- [ ] `file.fs`, `file.fileuri`, `fileio`, `zlib` — файлы, URI, архивы (части `file_api`, `app_file_service`)
-- [ ] `hiSysEvent`, `hiTraceMeter`, `hiTraceChain`, `hidebug` — системные события, трассировка, отладка
-- [ ] `sensor`, `vibrator` — датчики (поворот), вибрация
+- [x] `file.fs`, `file.fileuri`, `fileio`, `zlib` — файлы, URI, архивы (части `file_api`, `app_file_service`)
+- [x] `hiSysEvent`, `hiTraceMeter`, `hiTraceChain` — системные события, трассировка, отладка
+- [ ]  `hidebug` — нет репозитория hiviewdfx_hidebug, нужно скачать
+- [x] `sensor`, `vibrator` — датчики (поворот), вибрация
 
 ## P2 — значки и функции, можно отложить
 
