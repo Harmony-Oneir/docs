@@ -23,11 +23,11 @@ NAPI — это механизм вызова нативного кода из A
 - [x] `window`, `display`, `screen` — окна, экраны, режимы *(После сборки ArkUI)*
 
 ### Модель приложений (часть `ability_runtime`, частично есть) [ability_napi](https://github.com/Harmony-Oneir/docs/tree/main/0.8Launching%20HAP%20Applications/NAPI/ability_napi)
-- [ ] `app.ability.UIAbility`, `app.ability.ServiceExtensionAbility`, `app.ability.AbilityStage` — базовые классы ability, расширения и стадии модуля
-- [ ] `app.ability.UIExtensionAbility` — UI-расширения (встраиваемые окна других приложений)
-- [ ] `app.ability.AbilityConstant`, `app.ability.ConfigurationConstant`, `app.ability.contextConstant`, `app.ability.wantConstant` — константы
-- [ ] `app.ability.abilityManager`, `app.ability.appManager`, `app.ability.missionManager`, `app.ability.application` — управление ability, процессами, задачами (недавние), контекст приложения
-- [ ] `app.ability.wantAgent` — отложенные действия (кнопки в уведомлениях)
+- [x] `app.ability.UIAbility`, `app.ability.ServiceExtensionAbility`, `app.ability.AbilityStage` — базовые классы ability, расширения и стадии модуля
+- [x] `app.ability.UIExtensionAbility` — UI-расширения (встраиваемые окна других приложений)
+- [x] `app.ability.AbilityConstant`, `app.ability.ConfigurationConstant`, `app.ability.contextConstant`, `app.ability.wantConstant` — константы
+- [x] `app.ability.abilityManager`, `app.ability.appManager`, `app.ability.missionManager`, `app.ability.application` — управление ability, процессами, задачами (недавние), контекст приложения
+- [x] `app.ability.wantAgent` — отложенные действия (кнопки в уведомлениях)
 
 ### Пакеты (часть `bundle_framework`)
 - [ ] `bundle.bundleManager`, `bundle.launcherBundleManager` — информация о приложениях, список для рабочего стола
