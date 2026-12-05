@@ -56,12 +56,12 @@ NAPI — это механизм вызова нативного кода из A
 - [x] `rpc` — IPC из ArkTS
 - [x] `hilog` — логирование
 
-### Графика ArkTS
-- [ ] `graphics.drawing`, `graphics.text` — рисование и текст (часть `graphic_2d`)
-- [ ] `effectKit` — размытие и цветовые эффекты (часть `graphic_2d`)
+### Графика ArkTS [graphics_napi](https://github.com/Harmony-Oneir/docs/tree/main/0.8Launching%20HAP%20Applications/NAPI/graphics_napi)
+- [x] `graphics.drawing`, `graphics.text` — рисование и текст (часть `graphic_2d`)
+- [x] `effectKit` — размытие и цветовые эффекты (часть `graphic_2d`)
 - [x] `graphics.displaySync` — синхронизация с частотой кадров (часть `graphic_2d`) (*после сборки ArkUI*)
-- [ ] `multimedia.image` — изображения: иконки, обои (часть `image_framework`)
-- [ ] `libhgmnapi.z.so` — управление частотой кадров (HGM) из `graphic_2d`
+- [x] `multimedia.image` — изображения: иконки, обои (часть `image_framework`)
+- [x] `libhgmnapi.z.so` — управление частотой кадров (HGM) из `graphic_2d`
 
 ### Нативный код самого SceneBoard (из его исходников, сейчас только ARM)
 - [ ] `libeffectrender.so` под `x86_64`
