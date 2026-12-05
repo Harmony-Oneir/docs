@@ -112,15 +112,15 @@ NAPI — это механизм вызова нативного кода из A
 - [x] `multimedia.avsession`, `multimedia.avCastPicker`, `multimedia.avCastPickerParam` — управление воспроизведением, вывод на другие устройства
 - [x] `multimedia.camera` — камера (переключатели в пункте управления)
 
-### Прочее
-- [ ] `resourceschedule.usageStatistics`, `resourceschedule.workScheduler`, `WorkSchedulerExtensionAbility` — статистика использования, фоновые задачи
-- [ ] `distributedDeviceManager`, `account.distributedAccount` — распределённые устройства и аккаунт
-- [ ] `enterprise.adminManager` — корпоративное управление (EDM)
-- [ ] `security.cryptoFramework` — криптография
-- [ ] `data.unifiedDataChannel`, `data.uniformTypeDescriptor` — единый канал данных (перетаскивание между приложениями)
-- [ ] `pluginComponent` — встраиваемые компоненты
-- [ ] `graphics.uiEffect` — эффекты UI
-- [ ] `app.ability.InsightIntentExecutor`, `ability.featureAbility` — намерения, старая FA-модель
+### Прочее [misc_napi](https://github.com/Harmony-Oneir/docs/tree/main/0.8Launching%20HAP%20Applications/NAPI/misc_napi)
+- [x] `resourceschedule.usageStatistics`, `resourceschedule.workScheduler`, `WorkSchedulerExtensionAbility` — статистика использования, фоновые задачи
+- [x] `distributedDeviceManager`, `account.distributedAccount` — распределённые устройства и аккаунт
+- [x] `enterprise.adminManager` — корпоративное управление (EDM)
+- [x] `security.cryptoFramework` — криптография
+- [x] `data.unifiedDataChannel`, `data.uniformTypeDescriptor` — единый канал данных (перетаскивание между приложениями)
+- [x] `pluginComponent` — встраиваемые компоненты
+- [x] `graphics.uiEffect` — эффекты UI
+- [x] `app.ability.InsightIntentExecutor`, `ability.featureAbility` — намерения, старая FA-модель
 
 ### Вероятно, нет в открытом OpenHarmony (проверить)
 - [ ] `pcService.statusBar` — строка состояния режима ПК
