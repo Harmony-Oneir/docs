@@ -91,7 +91,7 @@ NAPI — это механизм вызова нативного кода из A
 - [x] `accessibility`, `accessibility.config` — специальные возможности (часть `accessibility`)
 - [x] `application.uriPermissionManager`, `application.DataShareExtensionAbility` — права на URI, провайдер данных
 
-### Файлы и отладка
+### Файлы и отладка [files_debug_napi](https://github.com/Harmony-Oneir/docs/tree/main/0.8Launching%20HAP%20Applications/NAPI/files_debug_napi)
 - [ ] `file.fs`, `file.fileuri`, `fileio`, `zlib` — файлы, URI, архивы (части `file_api`, `app_file_service`)
 - [ ] `hiSysEvent`, `hiTraceMeter`, `hiTraceChain`, `hidebug` — системные события, трассировка, отладка
 - [ ] `sensor`, `vibrator` — датчики (поворот), вибрация
