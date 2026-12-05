@@ -59,7 +59,7 @@ NAPI — это механизм вызова нативного кода из A
 ### Графика ArkTS
 - [ ] `graphics.drawing`, `graphics.text` — рисование и текст (часть `graphic_2d`)
 - [ ] `effectKit` — размытие и цветовые эффекты (часть `graphic_2d`)
-- [ ] `graphics.displaySync` — синхронизация с частотой кадров (часть `graphic_2d`)
+- [x] `graphics.displaySync` — синхронизация с частотой кадров (часть `graphic_2d`) (*после сборки ArkUI*)
 - [ ] `multimedia.image` — изображения: иконки, обои (часть `image_framework`)
 - [ ] `libhgmnapi.z.so` — управление частотой кадров (HGM) из `graphic_2d`
 
