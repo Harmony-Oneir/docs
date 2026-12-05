@@ -35,7 +35,7 @@ NAPI — это механизм вызова нативного кода из A
 - [x] `bundle.bundleResourceManager` — иконки и подписи приложений
 - [x] `bundle` — старый API пакетов
 
-### Ресурсы, язык, конфигурация [resource_management](https://github.com/Harmony-Oneir/docs/tree/main/0.8Launching%20HAP%20Applications/NAPI/resource_management)
+### Ресурсы, язык, конфигурация (global-napi) [resource_management](https://github.com/Harmony-Oneir/docs/tree/main/0.8Launching%20HAP%20Applications/NAPI/resource_management)
 - [x] `resourceManager` — ресурсы HAP: строки, картинки, макеты (часть `resource_management`)
 - [x] `i18n`, `intl` — язык, регион, форматы дат и чисел (часть `i18n`; нужны и конфиги `/etc/ohos_locale_config/*.xml`, их отсутствие уже видно в логах)
 - [x] `configPolicy` — пути к конфигам продукта (часть `config_policy`)
