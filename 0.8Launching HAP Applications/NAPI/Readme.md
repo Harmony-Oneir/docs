@@ -99,13 +99,13 @@ NAPI — это механизм вызова нативного кода из A
 
 ## P2 — значки и функции, можно отложить
 
-### Сеть и связь (строка состояния, пункт управления)
-- [ ] `net.connection`, `net.http`, `net.sharing`, `net.statistics` — сеть, HTTP, точка доступа, статистика трафика
-- [ ] `wifiManager` — Wi‑Fi
-- [ ] `bluetooth.access`, `bluetooth.connection`, `bluetooth.constant`, `bluetooth.a2dp`, `bluetooth.hfp`, `bluetooth.hid` — Bluetooth
-- [ ] `telephony.call`, `telephony.data`, `telephony.observer`, `telephony.radio`, `telephony.sim` — сотовая связь (на ноутбуке не нужна)
-- [ ] `nfc.controller` — NFC
-- [ ] `geoLocationManager` — геолокация
+### Сеть и связь (строка состояния, пункт управления) (net_napi)[https://github.com/Harmony-Oneir/docs/tree/main/0.8Launching%20HAP%20Applications/NAPI/net_napi]
+- [x] `net.connection`, `net.http`, `net.sharing`, `net.statistics` — сеть, HTTP, точка доступа, статистика трафика
+- [x] `wifiManager` — Wi‑Fi
+- [x] `bluetooth.access`, `bluetooth.connection`, `bluetooth.constant`, `bluetooth.a2dp`, `bluetooth.hfp`, `bluetooth.hid` — Bluetooth
+- [x] `telephony.call`, `telephony.data`, `telephony.observer`, `telephony.radio`, `telephony.sim` — сотовая связь (на ноутбуке не нужна)
+- [x] `nfc.controller` — NFC
+- [x] `geoLocationManager` — геолокация
 
 ### Медиа
 - [ ] `multimedia.audio`, `multimedia.media`, `multimedia.systemSoundManager` — звук, медиа, системные звуки
