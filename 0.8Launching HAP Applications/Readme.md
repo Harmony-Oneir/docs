@@ -13,9 +13,10 @@
 9. `resource_management` — библиотека для чтения ресурсов HAP файлов.
 10. `bm`, `aa` — консольные утилиты для работы с приложениями.
 11. `ArkUI` — фреймворк интерфейса.
-12. `window_manager` — TODO
-13. `SceneBoard`
-14. `NAPI` — TODO
-15. `multimodalinput`
+12. `ETS Runtime` — TODO
+13. `window_manager` — TODO
+14. `SceneBoard`
+15. `NAPI` — TODO
+16. `multimodalinput`
     
 ...
