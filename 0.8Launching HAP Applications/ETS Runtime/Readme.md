@@ -59,3 +59,5 @@ std::unique_ptr<Runtime> Runtime::GetPreloaded(Language key) {
 | `libets_interop_js_napi.z.so` | Мост между 1.2 и 1.1; через него передаётся вложенный `JsRuntime` |
 | `libarkplatform.so` | Платформенный слой (цель в `runtime_core/arkplatform`, а не копия в `static_core/gn/`) |
 | `libability_stage_ani.z.so`, `libui_ability_ani.z.so` | ANI-обёртки `AbilityStage` и `UIAbility` для приложений 1.2 |
+
+> **Примечание**: самому SceneBoard (ArkTS 1.1) классы 1.2 не нужны. Но в 7.0 `appspawn` предзагружает ETS-обёртку, и без рабочей статической VM она не создаётся, а вместе с ней не появляется предзагруженный JS-runtime.
