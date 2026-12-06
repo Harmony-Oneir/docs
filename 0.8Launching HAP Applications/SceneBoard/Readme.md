@@ -129,3 +129,32 @@ TOOL=$(find /mnt/ohos/OpenHarmont7/developtools/hapsigner -name 'hap-sign-tool*.
 HAP=out/pc_sceneboard-default-signed.hap
 java -jar $TOOL verify-app -inFile $HAP -outCertChain /tmp/sb-chain.cer -outProfile /tmp/sb-profile.p7b
 ```
+
+
+# SceneBoard: тип устройства 2in1
+При запуске системы `BMS` ищет файлы для установки и сверяет их тип с типом текущей системы. HAP приложение может быть собрано под телефон, планшет, машину. Поскольку наша система является 2в1, SceneBoard должен быть собран под эту систему. В противном случае `BMS` вернет ошибку:
+
+```
+HapVerify result 0
+CheckInstallCondition: CheckDeviceType failed due to errorCode : 8519725
+ProcessBundleInstall: check install condition failed 8522209
+```
+
+Проверить тип устройства:
+```bash
+param get const.product.devicetype       → 2in1
+param get const.build.characteristics    → 2in1
+```
+
+А модуль pc_sceneboard в исходниках объявлял только default (телефон). BMS не ставит HAP, в deviceTypes которого нет типа текущего устройства. 
+Для решения вопроса в исходниках SceneBoard  (`foundation/window/window_scene_board`) необходимо изменить тип устройства. 
+
+1. `product/pc/src/main/module.json5`
+```
+"deviceTypes": [
+  "2in1"
+],
+```
+
+2 `product/pc/src/main/syscap.json`: **убрать**
+`hvigor` требует, чтобы `devices.general` в `syscap.json` совпадал с `deviceTypes`. Но схема `syscap.json` в SDK 7.0 не допускает `2in1`. Поэтому с 2in1 файл использовать нельзя. Он необязательный (нужен только для генерации rpcid.sc), так что его просто удаляем `syscap.json`.
