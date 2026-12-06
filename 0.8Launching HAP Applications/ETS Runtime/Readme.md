@@ -39,6 +39,17 @@ std::unique_ptr<Runtime> Runtime::GetPreloaded(Language key) {
 
 Статическая VM (Panda из `static_core`) похожа на JVM: она исполняет не исходники, а скомпилированные классы в файлах `.abc`. Код приложения ссылается на базовые типы (Object, String, Array, Promise, исключения) и на системные API. Сами эти классы лежат не в HAP приложения, а в системе, в наборе boot-файлов (аналог `rt.jar/bootclasspath` в Java или `boot.art` в Android). `bootpath` — это список таких файлов через `:`, а `/system/framework/bootpath.json` — место, где этот список хранится. `ETSEnvironment` читает его, передаёт VM при создании, и VM заранее загружает эти классы.
 
+Файл собирается при упаковке образа: каждая цель `generate_static_abc` компилирует свои `.ets` в `.abc` компилятором `es2panda` и оставляет фрагмент `*_bootpath.json` со своим путём, а `bootpath_collection.py` склеивает фрагменты. Первые четыре идут в фиксированном порядке, потому что следующие зависят от предыдущих.
+
+
+| Фрагмент | Что внутри | Аналог в 1.1 |
+|---|---|---|
+| `ets2abc_etsstdlib_bootabc` | Стандартная библиотека языка (`std.core`: `Object`, `String`, числа, массивы, исключения, `Promise`, коллекции, корутины). Без неё VM не загрузит даже первый класс | Встроено в сам JS-движок |
+| `base_sdk` | Базовые утилиты из `ets_utils` (`util`, `buffer`, `process`, контейнеры, `taskpool`/`worker`) в варианте для 1.2 | NAPI-модули из сценария `runtime-napi` |
+| `ets2abc_commonsdk_api` / `_arkts` | Общие API SDK на ArkTS 1.2 (`@ohos.*` и `@arkts.*`), реализованные прямо на ArkTS, а не через нативные библиотеки | Часть `.abc` в `/system/etc/abc/` |
+| `resource` | Типы ресурсов (`Resource`, `$r(...)`) для `resourceManager`. Их использует ArkUI и почти любое приложение | `resourcemanager` NAPI |
+| Остальные (например, `MovingPhotoView`, заголовок окна) | ArkTS-часть отдельных компонентов и API (`.abc` вместе с ANI-библиотеками `*_ani.z.so` / `*_taihe.z.so`) | Соответствующие NAPI-модули |
+
 ## Cобрать статический рантайм
 
 Для сборки используйте команду `./make.sh ets_runtime` в контейнере.
