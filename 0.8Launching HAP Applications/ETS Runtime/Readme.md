@@ -35,6 +35,10 @@ std::unique_ptr<Runtime> Runtime::GetPreloaded(Language key) {
 }
 ```
 
+## boot-файлы
+
+Статическая VM (Panda из `static_core`) похожа на JVM: она исполняет не исходники, а скомпилированные классы в файлах `.abc`. Код приложения ссылается на базовые типы (Object, String, Array, Promise, исключения) и на системные API. Сами эти классы лежат не в HAP приложения, а в системе, в наборе boot-файлов (аналог `rt.jar/bootclasspath` в Java или `boot.art` в Android). `bootpath` — это список таких файлов через `:`, а `/system/framework/bootpath.json` — место, где этот список хранится. `ETSEnvironment` читает его, передаёт VM при создании, и VM заранее загружает эти классы.
+
 ## Cобрать статический рантайм
 
 Для сборки используйте команду `./make.sh ets_runtime` в контейнере.
