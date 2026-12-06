@@ -150,11 +150,13 @@ param get const.build.characteristics    → 2in1
 Для решения вопроса в исходниках SceneBoard  (`foundation/window/window_scene_board`) необходимо изменить тип устройства. 
 
 1. `product/pc/src/main/module.json5`
+
 ```
 "deviceTypes": [
   "2in1"
 ],
 ```
 
-2 `product/pc/src/main/syscap.json`: **убрать**
+2. `product/pc/src/main/syscap.json`: **убрать**
+
 `hvigor` требует, чтобы `devices.general` в `syscap.json` совпадал с `deviceTypes`. Но схема `syscap.json` в SDK 7.0 не допускает `2in1`. Поэтому с 2in1 файл использовать нельзя. Он необязательный (нужен только для генерации rpcid.sc), так что его просто удаляем `syscap.json`.
