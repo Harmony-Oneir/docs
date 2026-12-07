@@ -61,3 +61,62 @@ std::unique_ptr<Runtime> Runtime::GetPreloaded(Language key) {
 | `libability_stage_ani.z.so`, `libui_ability_ani.z.so` | ANI-обёртки `AbilityStage` и `UIAbility` для приложений 1.2 |
 
 > **Примечание**: самому SceneBoard (ArkTS 1.1) классы 1.2 не нужны. Но в 7.0 `appspawn` предзагружает ETS-обёртку, и без рабочей статической VM она не создаётся, а вместе с ней не появляется предзагруженный JS-runtime.
+
+
+
+
+## Собрать boot-файлы (статический SDK)
+
+Группа `ets_runtime` даёт только библиотеки рантайма. Сами boot-`.abc` ставятся целями
+`ohos_prebuilt_etc` с `module_install_dir = "framework"` (по одной цели `<имя>_etc` на каждый
+`generate_static_abc`). Группа `ets_framework_abc` в `oneir/BUILD.gn` собирает их все (~500 целей)
+и генерируется автоматически:
+
+```bash
+grep -rln --include=BUILD.gn 'module_install_dir *= *"framework"' . | grep -vE '^./out/|/test|preview|simulator' > fw_files.txt
+for f in $(cat fw_files.txt); do
+  awk -v F="$f" '
+    /^ *ohos_prebuilt_etc\("/ { match($0, /"[^"]+"/); n=substr($0, RSTART+1, RLENGTH-2); inblk=1 }
+    inblk && /module_install_dir *= *"framework"/ { d=F; sub(/^\.\//,"",d); sub(/\/BUILD\.gn$/,"",d); print "    \"//" d ":" n "\","; inblk=0 }
+    inblk && /^}/ { inblk=0 }' "$f"
+done | sort -u
+```
+
+Сборка: `./make.sh ets_framework_abc` в контейнере (ninja с `-k 0`, чтобы не останавливаться на первой ошибке).
+
+### Выключенные цели
+
+Часть целей не собирается в продукте oneir. Они закомментированы в группе с указанием причины (`# "//…",  # причина`):
+
+| Цель | Причина |
+|---|---|
+| `updateservice/.../ani:update_framework_etc` | нет компонента `updater` |
+| `intelligent_voice_framework/.../taihe` | нет `drivers_interface_intelligent_voice` |
+| `mindspore .../taihe/ability_delegator:mindspore_ani_etc` | нет `drivers_interface_nnrt` |
+| `work_scheduler/.../taihe/background_loader` | коллизия taihe: два `run_taihe` генерируют один файл с `work_scheduler` |
+| `arkts_frontend/arkoala:arkoala_prebuild`, `koala_projects/arkoala-arkts:arkoala_build`, `arkts_frontend:arkoala_abc_prebuild` | Arkoala (ArkUI для 1.2): `ets2abc_build_deps` не определён, не собран npm-инструмент `koala_projects/ui2abc/fast-arktsc` |
+| `formmenu`, `fullscreenlaunchcomponent` (оба варианта), `avpicker_static` (`avpicker`, `avpicker_mock`), `request/.../ani`, `skill_manager` (`skill_info`, `skill_manager`), `data_share/.../ani/dataShare` (`datashare`, `data_share_predicates`), `pasteboard/interfaces/ani`, `image_framework/.../kits/ani` | падают при компиляции `.abc` (зависят от Arkoala или похожие причины) |
+
+Ни одна из них не нужна для старта ETS-runtime: пять базовых `.abc` собираются.
+
+## bootpath.json
+
+В штатной сборке `/system/framework/bootpath.json` создаёт `build/ohos/packages/bootpath_collection.py`
+на этапе упаковки образа из фрагментов `*_bootpath.json`
+(`out/oneir/obj/arkcompiler/ets_frontend/ets2panda/aot/build/config/components/ets_frontend/`).
+`ohos-image` этот шаг не выполняет, поэтому файл генерируется вручную в
+`oneir/rootfs/system/framework/bootpath.json`.
+
+Формат: один ключ, пути через `:`:
+
+```json
+{ "bootpath": "/system/framework/etsstdlib_bootabc.abc:/system/framework/base_sdk.abc:…" }
+```
+
+Правила:
+- сначала пять базовых: `etsstdlib_bootabc`, `base_sdk`, `ets2abc_commonsdk_api`, `ets2abc_commonsdk_arkts`, `resource`, затем остальные по алфавиту;
+- только реально собранные `.abc` (у `module_info` существует `source`). Отсутствующий файл в списке валит VM;
+- путь `resource.abc` во фрагменте сборки без ведущего `/` (`system/framework/resource.abc`), в итоговом файле исправлен;
+- `/system/etc/etsstdlib.abc` (из `interop_js`) — это не boot-файл, VM грузит `etsstdlib_bootabc.abc`.
+
+После изменения набора `.abc` файл генерируется заново.
