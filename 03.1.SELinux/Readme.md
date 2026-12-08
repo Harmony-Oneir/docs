@@ -4,3 +4,8 @@
 
 
 Как это работает вместе: `init` вызывает `load_policy` и переходит в свой домен, `ueventd` и `init` ставят метки через `restorecon`, параметры и службы проверяются через checker-библиотеки, а `appspawn` запускает приложения в их домене через `hap_restorecon`. Флаг `build_selinux` включает эти вызовы в `init`, `samgr`, `appspawn` и других компонентах.
+
+
+# Сборка selinux_adapter
+
+Для сборки selinux adapter используйте команду `./make.sh selinux_adapter` в контейнере. 
