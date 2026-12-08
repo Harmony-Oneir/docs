@@ -8,4 +8,4 @@
 
 # Сборка selinux_adapter
 
-Для сборки selinux adapter используйте команду `./make.sh selinux_adapter` в контейнере. 
+Для сборки selinux adapter используйте команду `./make.sh selinux` в контейнере. 
