@@ -11,6 +11,6 @@
 Для сборки selinux adapter используйте команду `./make.sh selinux` в контейнере. Данная цель даёт только файлы политики и инструменты. Чтобы SELinux реально заработал, нужно ещё четыре вещи:
 
 1. Ядро не должно его выключать. В cmdline не должно быть selinux=0.
-2. init, собранный с `build_selinux=true`. Политику в ядро загружает именно init (через libload_policy) ещё до запуска служб.
+2. init, собранный с `build_selinux=true`. Политику в ядро загружает именно init (через `libload_policy`) ещё до запуска служб. Для этого необходимо пересобрать цель `/oneir/make.sh --reload rootfs_init` после включения build_selinux [в конфиге продукта](https://github.com/Harmony-Oneir/productdefine/blob/main/common/products/oneir.json) 
 3. Метки на файлах. Без xattr `security.selinux` все файлы на `rootfs` получат `unlabeled_t`. В `permissive` система загрузится, но службы не перейдут в свои домены (переход идёт по метке исполняемого файла), всё будет работать в домене init, и лог отказов будет бесполезен.
 4. Если в системе есть ранее собранные компоненты OpenHarmony их нужно пересобрать. 
