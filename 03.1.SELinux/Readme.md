@@ -1,1 +1,1 @@
-
+Ядро 6.6 уже собрано с поддержкой SELinux: `CONFIG_SECURITY_SELINUX=y`, модуль стоит в `CONFIG_LSM` и выбран по умолчанию, режим разработки (`DEVELOP`) позволяет работать в permissive. В [конфиге продукта](https://github.com/Harmony-Oneir/productdefine/blob/main/common/products/oneir.json) необходимо включить глобальный флаг `build_selinux`.
