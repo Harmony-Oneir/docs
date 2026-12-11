@@ -6,3 +6,5 @@
 
 Установка на не родном ядре осуществляется путем запуска скрипта [install.sh](https://github.com/Harmony-Oneir/oneir/blob/main/non-native-kernel/install.sh) с аргументом `graphics`. Скрипт [start.sh](https://github.com/Harmony-Oneir/oneir/blob/main/non-native-kernel/start.sh) запустит все необходимые сервисы.
  
+
+Для сбокри всех целей связаных с графикой используйте команду `./make.sh graphics` в контейнере.
