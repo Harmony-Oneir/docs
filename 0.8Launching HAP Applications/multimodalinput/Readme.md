@@ -34,4 +34,6 @@
 
 
 # Сборка
-Для сборки `multimodalinput` используйте команду `./make.sh multimodalinput` в контейнере. Init при старте читает `/system/etc/init/*.cfg`, в том числе multimodalinput.cfg. Службы там объявлены с "start-mode": "condition", то есть сами не стартуют.
+Для сборки `multimodalinput` используйте команду `./make.sh multimodalinput` в контейнере. Init при старте читает `/system/etc/init/*.cfg`, в том числе `multimodalinput.cfg`. Службы там объявлены с `"start-mode": "condition"`, то есть сами не стартуют.
+
+`multimodalinput` = `/system/bin/sa_main /system/profile/multimodalinput.json`. `sa_main` по профилю загружает `libmmi-server.z.so`, служба регистрирует SA `3101` в samgr.
