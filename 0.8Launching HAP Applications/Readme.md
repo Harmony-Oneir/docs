@@ -18,6 +18,7 @@
 14. `SceneBoard`
 15. `NAPI` — TODO
 16. `system_resources` — системные ресурсы OpenHarmony: пакет `SystemResources.hap` (общие цвета, размеры, строки и иконки `$ohos:*` для всех приложений) и системные шрифты, без которых ArkUI не может отрисовать интерфейс.
-17. `multimodalinput`
+17. `wallpaper` — служба обоев OpenHarmony: SA `wallpaper_service` с конфигом `init` и профилем, клиентская библиотека, NAPI `@ohos.wallpaper` с модулями расширения и обои по умолчанию для рабочего стола и экрана блокировки, которые `SceneBoard` рисует нижним слоем.
+18. `multimodalinput`
     
 ...
