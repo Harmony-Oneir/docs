@@ -17,6 +17,7 @@
 13. `window_manager` — TODO
 14. `SceneBoard`
 15. `NAPI` — TODO
-16. `multimodalinput`
+16. `system_resources` — системные ресурсы OpenHarmony: пакет `SystemResources.hap` (общие цвета, размеры, строки и иконки `$ohos:*` для всех приложений) и системные шрифты, без которых ArkUI не может отрисовать интерфейс.
+17. `multimodalinput`
     
 ...
