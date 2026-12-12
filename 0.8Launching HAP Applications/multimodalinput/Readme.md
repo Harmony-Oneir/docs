@@ -1,0 +1,37 @@
+`multimodalinput` (MMI, часть `input` подсистемы `multimodalinput`) — служба ввода OpenHarmony. Она:
+* читает устройства ввода ядра (`/dev/input/event*`) через `libinput` / `libevdev` / `mtdev` и `hotplug` через `libudev`;
+* нормализует события: клавиатура, мышь и тачпад (ускорение указателя, жесты), касания, джойстик;
+* раздаёт события окнам: по раскладке окон от оконного менеджера выбирает окно-получатель и отправляет событие клиенту `libmmi-client` в процессе приложения;
+* рисует курсор мыши (через `render_service`) и след касаний;
+* обрабатывает системные клавиши и сочетания (`system_keys`, `system_hotkeys`, `ability_launch_config` — запуск приложений по клавишам);
+* принимает инъекцию событий (`uinput` для тестов, `uinput_inject` для виртуальных устройств).
+
+Без MMI приложения и `sceneboard` не получают ни клавиатуру, ни мышь.
+
+### Из чего состоит
+
+| Компонент | Путь в образе | Роль |
+|---|---|---|
+| `libmmi-server.z.so` | `/system/lib64` | Сама служба (SA 3101), загружается через `sa_main` |
+| `libmmi-server-common.z.so` | `/system/lib64` | Общая часть сервера |
+| `libmmi_mouse_event_normalizer`, `libmmi_touch_gesture_manager`, `libmmi_touch_drawing_handler`, `libmmi_joystick_event_normalization` | `/system/lib64` | Модули по фичам: `input_feature_mouse`, `_touch_gesture`, `_touch_drawing`, `_joystick` |
+| `libcursor_drawing_adapter.z.so` | `/system/lib64` | Отрисовка курсора |
+| `libmmi_property_name_mapper`, `libmmi_rust`, `libmmi_rust_key_config` | `/system/lib64` | Вспомогательные библиотеки |
+| `libmmi-screen_capture.z.so` | `/system/lib64/platformsdk` | Снимок экрана по жесту |
+| `librender_service_proxy.z.so` | `/system/lib64` | Связь с RS для курсора |
+| `libinput-third-mmi`, `libevdev`, `libmtdev-third-mmi` | `/system/lib64` | Разбор данных от устройств ядра |
+| `libinput_proxy_1.0.z.so` | `/system/lib64` | Прокси HDI input; не путать с `libinput` |
+| `libmmi-client.z.so`, `libmmi-util.z.so` | `/system/lib64/platformsdk` | Клиентские библиотеки в процессах приложений; уже были в образе |
+| `libohinput.so` | `/system/lib64/ndk` | NDK API; уже был в образе |
+| `uinput_inject` | `/system/bin` | Служба `mmi_uinput_service` для виртуальных устройств через `/dev/uinput` |
+| `uinput` | `/system/bin` | Утилита инъекции событий (`uinput -K ...`, `-M ...`) |
+| `multimodalinput.cfg` | `/system/etc/init` | Конфигурация init |
+| `mmi_uinput.rc` | `/system/etc/init` | RC-файл службы |
+| `multimodalinput.json` (`sa_profile/profiles/3101.json`) | `/system/profile` | Профиль SA для `sa_main` |
+| `*.json`, `mouse_icons.dat`, `joystick_layouts.dat` | `/system/etc/multimodalinput` | Конфиги клавиш и ускорения, иконки курсора, раскладки джойстика |
+| `mmi_device_config.ini` | `/system/etc` | Конфигурация устройств |
+| `multimodalinput.para.dac` | `/system/etc/param` | Права на параметры |
+
+
+# Сборка
+Для сборки `multimodalinput` используйте команду `./make.sh multimodalinput` в контейнере. Init при старте читает `/system/etc/init/*.cfg`, в том числе multimodalinput.cfg. Службы там объявлены с "start-mode": "condition", то есть сами не стартуют.
