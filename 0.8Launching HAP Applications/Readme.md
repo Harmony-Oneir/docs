@@ -23,3 +23,70 @@
 19. `multimodalinput`
     
 ...
+
+---
+
+# Список известных проблем
+`RSConnectToRenderProcessProxy::CreateRenderConnection: hasRemoteObj err`
+**Статус**: известная проблема, на работу не влияет.
+**Симптом**: после запуска SceneBoard в hilog много раз (порядка 50–60 за запуск) повторяется ошибка:
+```
+E C01406/RSConnectToRenderProcessProxy: RSConnectToRenderProcessProxy::CreateRenderConnection: hasRemoteObj err. 
+```
+
+Отрисовка при этом работает: SceneBoard выводит экран блокировки, его узлы есть в дереве RS (`hidumper -s 10 -a 'RSTree'`).
+
+
+**Причина** В режиме **UniRender + SceneBoard** каждый клиентский конвейер отрисовки (`RSRenderPipelineClient`, создаваемый для каждого `RSUIContext`) пытается открыть отдельное соединение с процессом рендеринга:
+
+`RSRenderServiceConnectHub::GetRenderProcessTokenMaskId` → `RSIConnectToRenderProcess::CreateRenderConnection`
+
+На стенде `render_service` работает в однопроцессном режиме, поэтому клиент не получает объект соединения (`hasRemoteObj = false`). Неудачный результат не кэшируется, и попытка повторяется для каждого нового контекста. Этим объясняется количество строк в логе.
+
+После отказа `tokenMaskId_` клиента остаётся равным `INVALID_TOKEN_MASK_ID`, поэтому транзакции отправляются через соединение с RS по умолчанию.
+
+## Где смотреть в коде
+
+- **Клиент:**
+  - `rosen/modules/render_service_base/src/platform/ohos/rs_render_pipeline_client.cpp` — выбор пути по `GetUniRenderEnabled()` и `IsSceneBoardEnabled()`.
+  - `rs_render_service_connect_hub.cpp` — `GetRenderProcessTokenMaskId`.
+- **Сервер:**
+  - `rosen/modules/render_service/core/transaction/rs_connect_to_render_process.cpp`
+  - `rosen/modules/render_service/core/transaction/rs_connect_to_render_process_stub.cpp`
+
+## Предположение — не проверено
+
+Клиенту передаётся ссылка на основной объект `render_service`, а не на стаб процесса рендеринга. Обработчик `CREATE_CONNECTION` есть и в `rs_render_service_stub.cpp`, где запрос обрабатывается с другим форматом ответа.
+
+## Что можно проверить позже
+
+Выяснить, откуда клиент получает `connectToRenderRemote`, и затем:
+
+- передавать правильный объект; или
+- кэшировать неудачную попытку, чтобы не повторять её для каждого контекста.
+
+---
+
+# Необязательные сервисы и конфиги ArkUI
+Эти сообщения появляются при каждом старте SceneBoard. На отрисовку они не влияют: экран блокировки показывается и с ними.
+
+**AceUIService: fail to connect UIMgrService**
+
+`UIMgrService` — системная служба ArkUI (`ui_service_mgr`, исходники в `foundation/arkui/ace_engine/adapter/ohos/services/uiservice`). Через неё приложения и системные компоненты обмениваются событиями UI: всплывающими диалогами, сообщениями между UI-расширениями и т. п. На текущий момент служба не установлена, поэтому клиент не может подключиться, и функции, которые зависят от неё, не работают. Основная отрисовка от неё не зависит.
+
+Проверка:  `"ls /system/profile/ | grep -i ui_service; ls /system/etc/init/ | grep -i ui_service".`
+
+**ApsMonitorImpl: ApsManager handle loaded failed / GetSdrRatio failed**
+
+`ApsManager` — модуль адаптивного управления производительностью графики (тот же `graphic.apsManager`, что встречался среди проприетарных импортов SceneBoard). ArkUI пытается загрузить его во время работы, чтобы получить коэффициент масштабирования отрисовки (SDR ratio). Если модуля нет, используется значение по умолчанию. В исходниках OpenHarmony реализации, скорее всего, нет: это вендорский компонент.
+Проверка: `grep -n -B5 -A5 'handle loaded failed' $(grep -rl 'ApsMonitorImpl' foundation/arkui/ace_engine --include=*.cpp | head -1)` покажет, какую библиотеку пытаются открыть.
+
+**Cannot open config file: /etc/arkui/extra_modules_feature_config.json**
+Необязательный конфиг ArkUI, который включает дополнительные модули и функции движка. Если файла нет, ArkUI работает с набором функций по умолчанию. Файл можно положить в образ, если он есть в исходниках.
+Проверка: `find foundation/arkui/ace_engine -name 'extra_modules_feature_config*'.`
+
+**container.cpp(350) ERROR EACCES**
+Ошибка доступа (EACCES) при создании контейнера ArkUI. Чтобы понять, к чему именно нет доступа (файлу, параметру или сервису), нужно посмотреть строку 350:
+`sed -n '335,355p' foundation/arkui/ace_engine/frameworks/core/common/container.cpp`.
+Возможная причина — SELinux в режиме permissive: файлы в образе пока без меток (`getfilecon errno:61`). Но это предположение, нужно проверить.
+
