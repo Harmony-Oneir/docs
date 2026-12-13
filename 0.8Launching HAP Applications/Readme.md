@@ -21,6 +21,7 @@
 17. `wallpaper` — служба обоев OpenHarmony: SA `wallpaper_service` с конфигом `init` и профилем, клиентская библиотека, NAPI `@ohos.wallpaper` с модулями расширения и обои по умолчанию для рабочего стола и экрана блокировки, которые `SceneBoard` рисует нижним слоем.
 18. `image_plugins` — плагины декодирования изображений (`extplugin`, определение формата и SVG) с их `.pluginfo`, без которых `ImageSource` не может открыть JPEG и PNG.
 19. `multimodalinput`
+20. `screenlock` — служба блокировки экрана. Вместе с клиентом и NAPI `@ohos.screenLock`; через неё SceneBoard снимает блокировку и сообщает остальной системе о смене состояния.
     
 ...
 
