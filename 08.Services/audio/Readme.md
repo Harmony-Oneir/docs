@@ -81,3 +81,5 @@
 3. `audio_server` загружает модули вывода (sink) и ввода (source) по командам от `audio_policy` и открывает PCM через HAL.
 
 Для сборки `audio_server` и `audio_policy` используйте команду `./make.sh audio` в контейнере.
+
+Init запускает `sa_main /system/profile/audio_server.json`, а `sa_profile` склеивает оба JSON в этот файл. Отдельной службы `audio_policy` нет. Если `audio_policy` не поднимется, упадёт или зависнет весь `audio_server`. Служба `disabled: 1`, её стартует `start audio_server` в конце `post-fs-data` из `/system/etc/init/audio_server.cfg`.
