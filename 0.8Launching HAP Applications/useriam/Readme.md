@@ -14,3 +14,22 @@ SceneBoard обращается к этим службам при старте �
 Службы работают через драйверы `HDI` (`drivers/peripheral/user_auth`, `drivers/peripheral/pin_auth`). Без драйверов процесс может запуститься, но не сможет ответить на запросы о способах входа.
 
 Для сборки `useriam` используйте команду `./make.sh useriam` в контейнере.
+
+
+# Драйверы HDI
+Учётные данные (есть ли PIN и какой) хранят не сами службы, а драйверы HDI `user_auth` и `pin_auth` (`drivers/peripheral/user_auth`, `drivers/peripheral/pin_auth`). Без драйверов процесс `useriam` запускается и регистрирует службы, но на любой запрос о способах входа отвечает ошибкой. В логе это выглядит так:
+```
+E C02401/USER_AUTH_SA: [GetCredentialInfo] bad hdi
+E C02401/USER_AUTH_SA: [ConvertGetCredentialResult] GetCredentialInfo fail, resultCode: 1006
+E A01b06/KG: ScreenLock-AccountsModel: getAuthInfo failed
+```
+
+Драйверы работают в хост-процессах HDF. Для каждого драйвера в конфигурации HDF продукта (`oneir/hdf_config/uhdf/device_info.hcs`) описан отдельный хост:
+| Хост | Пользователь | Драйвер | Служба HDI |
+|---|---|---|---|
+| `pin_auth_host` | `pin_auth_host (1113)` | `libpin_auth_driver.z.so` | `pin_auth_interface_service` |
+| `user_auth_host` | `user_auth_host (1112)` | `libuser_auth_driver.z.so` | `user_auth_interface_service` |
+
+Из `device_info.hcs` при сборке генерируются `hdf_default.hcb` (по нему `hdf_devmgr` решает, какие драйверы загрузить в какой хост) и `hdf_devhost.cfg` (по нему init запускает процессы хостов). Пользователи `pin_auth_host` и `user_auth_host` уже есть в системных `passwd/group`.
+
+Драйверы собираются целями `//drivers/peripheral/user_auth:user_auth_entry` и `//drivers/peripheral/pin_auth:pin_auth_entry`, они входят в группу `useriam`. После изменения `device_info.hcs` нужно пересобрать `//oneir/hdf_config/uhdf:hdf_config`.
