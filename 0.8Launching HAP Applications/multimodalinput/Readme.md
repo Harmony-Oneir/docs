@@ -1,3 +1,6 @@
+Перед началом работы с `multimodalinput` примените патчи из [oneir_patches](https://github.com/Harmony-Oneir/oneir_patches/tree/main/foundation_multimodalinput_input)
+
+
 `multimodalinput` (MMI, часть `input` подсистемы `multimodalinput`) — служба ввода OpenHarmony. Она:
 * читает устройства ввода ядра (`/dev/input/event*`) через `libinput` / `libevdev` / `mtdev` и `hotplug` через `libudev`;
 * нормализует события: клавиатура, мышь и тачпад (ускорение указателя, жесты), касания, джойстик;
@@ -37,3 +40,35 @@
 Для сборки `multimodalinput` используйте команду `./make.sh multimodalinput` в контейнере. Init при старте читает `/system/etc/init/*.cfg`, в том числе `multimodalinput.cfg`. Службы там объявлены с `"start-mode": "condition"`, то есть сами не стартуют.
 
 `multimodalinput` = `/system/bin/sa_main /system/profile/multimodalinput.json`. `sa_main` по профилю загружает `libmmi-server.z.so`, служба регистрирует SA `3101` в samgr.
+
+
+
+# Ядро: тачпад
+```
+CONFIG_MFD_INTEL_LPSS_PCI=y
+CONFIG_I2C_DESIGNWARE_CORE=y
+CONFIG_I2C_DESIGNWARE_PLATFORM=y
+CONFIG_GPIOLIB=y
+CONFIG_PINCTRL=y
+CONFIG_PINCTRL_SUNRISEPOINT=y
+CONFIG_I2C_HID_ACPI=y
+CONFIG_HID_GENERIC=y
+CONFIG_HID_MULTITOUCH=y
+```
+
+- Без `GPIOLIB` Kconfig молча выкидывает `PINCTRL_SUNRISEPOINT`, а без pinctrl не работает прерывание тачпада.
+- Строку без префикса `CONFIG_` Kconfig игнорирует.
+- Проверять результат по `out/kernel/OBJ/linux-6.6/.config`, а не по defconfig.
+
+Ядро создаёт два устройства, `ELAN0630:00 04F3:3072 Mouse` и `... Touchpad`, и MMI берёт оба.
+
+# Проверка на стенде
+
+```bash
+H "pidof multimodalinput uinput_inject"                   # оба процесса запущены
+H "hidumper -s 3101 -a '-l'"                              # список устройств: клавиатура, Mouse, Touchpad
+H "hidumper -s 3101 -a '-w'"                              # окна от sceneboard
+H "hidumper -s 3101 -a '-e'"                              # последние события (key / pointer)
+H "hidumper -s 3101 -a '-c'"                              # курсор: hasDisplay, hasPointerDevice, размер картинки
+H "hidumper -s 10 -a 'RSTree'" | grep -i pointer          # узел курсора в дереве RS
+```
