@@ -6,7 +6,7 @@ PowerManagerService (PMS) — это системная служба OpenHarmony
 
 **Процесс**: работает в процессе `powermgr`.
 
-Для сборки используйте команду `./make.sh powermgr` в контейнере.
+Для сборки используйте команду `./make.sh powermgr` в контейнере. Собирать в паре с `DisplayPowerManagerService`.
 
 
 ## Драйвер питания (HDF, `power_host`)
