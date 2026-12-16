@@ -40,3 +40,8 @@ power :: host {
 Пользователь и группа `power_host` (`3025`) уже заведены в `passwd` и `group` из `base/startup/init/services/etc`.
 
 
+# power-shell
+
+`power-shell` — консольный клиент PowerManagerService. Он подключается к SA `3301` по binder и вызывает те же методы, что и системные приложения через `@ohos.power`. С его помощью можно разбудить или усыпить систему, изменить яркость экрана и время до его гашения, переключить режим питания, посмотреть и заморозить блокировки сна (running lock) приложений, а также получить дамп машины состояний. Бинарник собирается целью `//base/powermgr/power_manager/utils/shell:power-shell` и ставится в `/system/bin/power-shell`. Список команд выводит `power-shell help`, справку по команде — `power-shell <команда> -h`.
+
+Чаще всего на стенде нужны `power-shell dump -s` (текущее состояние: AWAKE / INACTIVE / SLEEP, время до гашения экрана, когда экран последний раз включался и гас), `power-shell timeout -o 600000` (чтобы экран не гас через 30 с, пока нет `settingsdata`), `power-shell wakeup` и `power-shell display -s <0–255>`. Все переопределения сбрасываются после перезагрузки. Яркость проходит через DisplayPowerManagerService (SA 3308), RenderService и HDI composer, поэтому физически подсветка меняется, только если VDI реализует `SetDisplayBacklight`. Команды `suspend` и `hibernate` могут увести ядро в сон, после чего пропадут Wi-Fi и hdc.
