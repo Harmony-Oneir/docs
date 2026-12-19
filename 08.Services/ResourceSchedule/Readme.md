@@ -18,3 +18,12 @@
 Запуск. Собственный процесс `resource_schedule_service`. Запускает init через sa_main по профилю SA `1901`.
 
 Для сборки используйте команду `./make.sh ressched` в контейнере.
+
+
+**Кроме сборки, нужны два своих файла.**
+
+
+1. **Список плагинов.** Служба загружает плагины только из `res_sched_plugin_switch.xml`, а штатный файл в исходниках пустой.
+Файл `res_sched_plugin_switch.xml` находится в репозитории [productdefine](https://github.com/Harmony-Oneir/productdefine/blob/main/rootfs/vendor/etc/ressched/res_sched_plugin_switch.xml).
+
+2. **Общий профиль процесса.** В процессе теперь две службы, поэтому нужен один профиль на обе. Файл находится в репозитории [oneir](https://github.com/Harmony-Oneir/oneir/blob/main/profile/resource_schedule_service.json).
