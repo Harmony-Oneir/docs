@@ -25,6 +25,7 @@
 21. **`useriam`** — службы аутентификации пользователей (процесс `useriam`: UserIdm `901`, UserAuth `921`, CoAuth `931`, PinAuth `941`), через которые SceneBoard узнаёт, задан ли у пользователя пароль, и без которых не может снять блокировку экрана.
 22. UIService ArkUI
 23. Input Method Framework
+24. HUKS
 ...
 
 ---
