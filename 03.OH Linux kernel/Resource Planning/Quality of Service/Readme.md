@@ -139,3 +139,26 @@ hilog -x | grep -E "SA:1912|concurrent" | tail -5
 | `qos_test` | Библиотека уровней QoS для системных компонентов (`libqos.z.so`): назначение уровней текущему и другим потокам |
 
 Внутри системы после сборки образа тесты находятся по пути `/system/tests/qos_manager`.
+
+
+
+# TODO
+
+## Права на QoS не выдаются: нет `libtask_controller.z.so`
+
+**Состояние на (19.12.2026).** Служба `concurrent_task_service` (SA 1912) запускается и публикуется, ожидания `GetSaWrap SA:1912` у других служб пропали. Но QoS не применяется ни для одного процесса, кроме root и system.
+
+**Причина.** Ядро (`qos_auth`) разрешает `QOS_CTRL` только процессам, для которых есть запись о правах в `/dev/auth_ctrl`. Для uid 0 и 1000 запись создаётся автоматически при первом обращении. Для остальных её должен создать кто-то командой `AUTH_ENABLE`. В OpenHarmony 7.0 эта логика находится в закрытой библиотеке производителя `libtask_controller.z.so`. `concurrent_task_service` подгружает её через `dlopen` (функции `Init`, `RequestAuth`, `ReportData`, `ReportSceneInfo`, `QueryInterval`, `QueryDeadline`, `SetAudioDeadline`, `Release`). В открытых исходниках её нет, поэтому в журнале:
+
+    E C01707/CONCUR: dlopen fail
+    E C01707/CONCUR: [Interface] task N apply qos failed, errno = 4
+
+`errno = 4` — это `PID_NOT_AUTHORIZED`. В `dmesg` на каждую попытку пишутся две строки: `[AUTH_CTRL] no auth data for this pid` и `[QOS_CTRL] pid not authorized`.
+
+**Кого затрагивает:**
+
+| Процесс | uid | Что происходит |
+|---|---|---|
+| distributeddata | 3012 | ~800 строк `Failed to set thread QoS` за загрузку: повторная попытка на каждый IPC-запрос |
+| ohos.sceneboard | 10000 | единичные отказы потоков GC |
+| render_service | — | отказов нет |
