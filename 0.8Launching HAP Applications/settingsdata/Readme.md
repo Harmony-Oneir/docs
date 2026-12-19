@@ -17,3 +17,39 @@
 
 
 **Как ставится**. Как предустановленное приложение: HAP в `/system/app/...` плюс запись в конфиге предустановки. Процесс поставщика по запросу поднимает AMS через `appspawn`.
+
+
+# Сборка
+
+Перед сборкой необходимо создать файл `keys/oneir/settingsdata-profile.json`:
+```
+{
+  "version-name": "2.0.0",
+  "version-code": 2,
+  "app-distribution-type": "os_integration",
+  "uuid": "5027b99e-5f9e-465d-9508-a9e0134ffe18",
+  "validity": {
+    "not-before": 1594865258,
+    "not-after": 1689473258
+  },
+  "type": "release",
+  "bundle-info": {
+    "developer-id": "OpenHarmony",
+    "distribution-certificate": "<cert>",
+    "bundle-name": "com.ohos.settingsdata",
+    "apl": "normal",
+    "app-feature": "hos_system_app"
+  },
+  "acls": {
+    "allowed-acls": [
+      "ohos.permission.INSTALL_BUNDLE",
+      "ohos.permission.MANAGE_SECURE_SETTINGS",
+      "ohos.permission.MANAGE_BLUETOOTH"
+    ]
+  },
+  "permissions": {
+    "restricted-permissions": []
+  },
+  "issuer": "pki_internal"
+}
+```
