@@ -26,6 +26,8 @@
 22. UIService ArkUI
 23. Input Method Framework
 24. HUKS
+25. settingsdata
+
 ...
 
 ---
