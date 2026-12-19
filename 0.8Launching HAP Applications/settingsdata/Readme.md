@@ -21,7 +21,7 @@
 
 # Сборка
 
-Перед сборкой необходимо создать файл `keys/oneir/settingsdata-profile.json`:
+Перед сборкой необходимо создать файл `~/keys/oneir/settingsdata-profile.json`:
 ```
 {
   "version-name": "2.0.0",
@@ -52,4 +52,12 @@
   },
   "issuer": "pki_internal"
 }
+```
+
+Ключи для подписи используются такие же как для SceneBoard:
+
+```bash
+mkdir -p ~/keys/oneir-settingsdata
+cd /home/admin0/keys/oneir-settingsdata
+cp ../oneir/oneir.p12 ../oneir/app-release.cer ../oneir/sign.conf .
 ```
