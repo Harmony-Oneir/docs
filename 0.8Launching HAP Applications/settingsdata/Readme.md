@@ -61,3 +61,34 @@ mkdir -p ~/keys/oneir-settingsdata
 cd /home/admin0/keys/oneir-settingsdata
 cp ../oneir/oneir.p12 ../oneir/app-release.cer ../oneir/sign.conf .
 ```
+
+Подписать профиль:
+
+```bash
+cd ~/keys/oneir-settingsdata
+KEYSTORE_PWD=<password>
+
+sudo bash -c '
+  . ./sign.conf
+  java -jar /mnt/ohos/OpenHarmony7/developtools/hapsigner/dist/hap-sign-tool.jar sign-profile \
+    -mode localSign -keyAlias oneir-profile -keyPwd "$KEYSTORE_PWD" \
+    -profileCertFile ../oneir/ca/profile-release.cer -inFile settingsdata-profile.json \
+    -signAlg SHA256withECDSA -keystoreFile oneir.p12 -keystorePwd "$KEYSTORE_PWD" \
+    -outFile settingsdata.p7b
+'
+ls -l
+```
+
+В каталоге появился `settingsdata.p7b`.
+
+Следующим шагом сборка приложения:
+
+```bash
+
+cd /mnt/ohos/OpenHarmony7
+docker run --rm \
+  -v ohos-sdk:/sdk -v ~/keys:/keys:ro \
+  -v $PWD/applications/standard/settings_data:/project \
+  -v $PWD/oneir/hap-builder/out:/out \
+  hap-builder --sdk 7.0-Release --full --key oneir-settingsdata
+```
