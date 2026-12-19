@@ -9,3 +9,6 @@
 
 
 **SA и запуск**. SA `3510`, процесс `huks_service` (собственный, не foundation). Профиль — `3510.json` в `base/security/huks/services/huks_standard/huks_service/main/sa_profile`. Запускает `init` по `huks_service.cfg` через sa_main.
+
+
+Для сборки используйте команду `./make.sh huks` в контейнере.
