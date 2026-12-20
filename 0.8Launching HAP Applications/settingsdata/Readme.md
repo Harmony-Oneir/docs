@@ -92,3 +92,7 @@ docker run --rm \
   -v $PWD/oneir/hap-builder/out:/out \
   hap-builder --sdk 7.0-Release --full --key oneir-settingsdata
 ```
+
+
+`com.ohos.settingsdata` должен быть записан в [install_list.json](https://github.com/Harmony-Oneir/productdefine/blob/main/preinstall-config/install_list.json) и [install_list_capability.json](https://github.com/Harmony-Oneir/productdefine/blob/main/preinstall-config/install_list_capability.json). Если файлы были изменены, необходимо пересобрать цель `oneir/preinstall-config:preinstall-config`.
+ 
