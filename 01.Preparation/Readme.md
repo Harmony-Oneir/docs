@@ -41,6 +41,14 @@ git clone https://github.com/Harmony-Oneir/hdf_config.git /mnt/ohos/OpenHarmony7
 cd /mnt/ohos/OpenHarmony7/foundation/arkui/ace_engine
 git lfs install
 git lfs pull --include="frameworks/bridge/arkts_frontend/arkui_idlize/*.tgz"
+
+# Шрифты 
+
+cd /mnt/ohos/OpenHarmony7/base/global/system_resources
+git lfs install --local
+git lfs pull
+ls -l fonts/HarmonyOS_Sans_SC.ttf fonts/HMOSColorEmojiCompat.ttf
+
 ```
 
 
