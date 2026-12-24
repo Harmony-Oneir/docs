@@ -220,3 +220,18 @@ BEGET: Failed to install module inittrace
 |reboot |	расширенные режимы перезагрузки |
 |bootevent	| события загрузки сервисов (bootevents в конфигах)|
 |seccomp, selinux_adp, sandbox |	ограничения процессов, SELinux, песочницы|
+
+
+# UDID устройства
+
+UDID — уникальный идентификатор устройства. Init берёт его из параметра `const.product.udid`, а если тот не задан, вычисляет модулем `udidmodule` и записывает в `const.product.devUdid`: это SHA-256 от строки `const.product.manufacturer + const.product.model + серийный номер ohos.boot.sn`. Без UDID не стартует фреймворк аутентификации: `useriam` не может инициализировать драйвер (`GetDevUdid failed!`), параметр `bootevent.useriam.fwkready` остаётся `false`, исполнители PIN не регистрируются, и PIN в «Настройках» не сохраняется (`executor is unregistered`).
+
+Серийный номер init читает из командной строки ядра (`sn=` или `ohos.boot.sn=`). Если значение начинается с `/`, оно считается путём к файлу, и номер читается из него. Без параметра init пробует `/sys/block/mmcblk0/device/cid`, но на x86 такого файла нет. Поэтому в `oneir/installer/cmdline.txt` добавлен `ohos.boot.sn=/sys/class/dmi/id/product_serial`: серийный номер берётся из DMI, и UDID на каждой машине свой. 
+
+Проверка:
+
+```bash
+param get ohos.boot.sn                  # серийный номер из DMI
+param get const.product.devUdid         # 64 шестнадцатеричных символа
+param get bootevent.useriam.fwkready    # true
+```
