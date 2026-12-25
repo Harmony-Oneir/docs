@@ -4,7 +4,9 @@
 распаковку HAP и нативных библиотек, создание каталогов приложения для каждого пользователя (`/data/app/el1…el2/<userId>/base/<bundle>`, `database`, `cache` и т.д.), назначение им uid и gid приложения и меток доступа, перемещение и удаление файлов при обновлении и удалении пакета, очистку кэша, извлечение `.abc` и `.so`. Служба запускается по требованию (`run-on-create: false`): samgr поднимает её при первом `LoadSystemAbility(511)` от BMS, обычно во время установки HAP, и выгружает после 180 с простоя (`stop-on-demand`). Поэтому сразу после загрузки SA 511 в `hidumper -ls` нет, и это нормально. Без installs BMS может запускаться и отвечать на запросы, но не может установить ни одного приложения, ни предустановленного из `/system/app`, ни через `bm install`.
 
 # Сборка
-Для сборки используйте команду `./make.sh installs` в контейнере.
+Для сборки используйте команду `./make.sh installs` в контейнере. 
+
+Перед сборкой примените патчи из [foundation_bundlemanager_bundle_framework](github.com/Harmony-Oneir/oneir_patches/tree/main/foundation_bundlemanager_bundle_framework).
 
 
 # Запуск
