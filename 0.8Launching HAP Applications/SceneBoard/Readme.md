@@ -160,3 +160,47 @@ param get const.build.characteristics    → 2in1
 2. `product/pc/src/main/syscap.json`: **убрать**
 
 `hvigor` требует, чтобы `devices.general` в `syscap.json` совпадал с `deviceTypes`. Но схема `syscap.json` в SDK 7.0 не допускает `2in1`. Поэтому с 2in1 файл использовать нельзя. Он необязательный (нужен только для генерации rpcid.sc), так что его просто удаляем `syscap.json`.
+
+
+
+
+# Способности (abilities)
+abilities — это единицы, из которых состоит любое приложение OpenHarmony, в том числе SceneBoard. Каждая способность — отдельная «точка входа», которую система (AMS в foundation) умеет запускать, останавливать и к которой можно подключиться. Список способностей приложение объявляет в module.json5. После установки он попадает в BMS, и по нему AMS решает, что и когда поднимать.
+
+Виды способностей:
+
+* `UIAbility` — способность с окном и интерфейсом, «экран» приложения. У обычного приложения это `EntryAbility`;
+* `ExtensionAbility` — фоновые точки входа для конкретных задач, у каждой свой тип: `ServiceExtension` (служба), `FormExtension` (поставщик карточек), `DataShareExtension` (поставщик данных, как у `settingsdata`), `InputMethodExtension` (клавиатура), `WallpaperExtension`, `UIExtension` (кусок интерфейса, встроенный в чужое окно) и т. д.
+
+SceneBoard — это не «одна программа рабочего стола», а набор способностей в одном приложении `com.ohos.sceneboard`:
+* **главная UIAbility** — сама системная оболочка. Её AMS запускает при старте пользователя как «интерфейс системы». Она рисует сцены: рабочий стол, док, строку состояния, экран блокировки, а также управляет окнами других приложений через SceneSessionManager;
+* **набор ExtensionAbility (ServiceExtension)** — части системного интерфейса, которые другие службы вызывают по необходимости: системные диалоги (Dialog-ServiceExtensionAbility из ваших логов), расширения строки состояния (statusbarextension), экран блокировки, уведомления, громкость, клавиши питания и т. п. Каждую из них AMS подключает отдельно, когда кто-то просит «покажи диалог» или «обнови значок».
+
+## SceneBoard_NotificationManagement
+
+SceneBoard_NotificationManagement является дополнительным модулем (способностью) пакета SceneBoard `com.ohos.sceneboard`. Название модуля — `default_notificationmanagement`, исходный код находится в папке `feature/notification/notificationmanagement`.
+
+У модуля нет собственного окна или значка. Он предоставляет только экраны настроек уведомлений и панели состояния, которые другие приложения встраивают в свои окна в качестве `UIExtensions`. 
+
+**Точка входа 1. NotificationUIExtAbility, раздел уведомлений и строки состояния**
+
+Не экспортируется. Вызывать его могут только системные приложения — на практике это приложение «Настройки».
+
+**Точка входа 2. NotificationManangerUIExtensionAbility, полуэкранная панель для приложения**
+
+Экспортируется, один процесс на вызов. Любое приложение может открыть её, чтобы показать пользователю «настройки уведомлений для этого приложения» в виде полуэкранной панели поверх собственного окна.
+
+Для сборки используйте следующую команду:
+
+```bash
+cd /mnt/ohos/OpenHarmony7
+sudo docker run --rm -it \
+  -v ohos-sdk:/sdk \
+  -v ~/keys:/keys:ro \
+  -v /mnt/ohos/OpenHarmony7:/mnt/ohos/OpenHarmony7 \
+  -v /mnt/ohos/OpenHarmony7/oneir/hap-builder/out:/out \
+  -e PROJECT=/mnt/ohos/OpenHarmony7/applications/standard/window_scene_board \
+  hap-builder --sdk 7.0-Release --full --key oneir --module default_notificationmanagement \
+  --pre 'node hvigor/update-sdk-interface.js $OHOS_SDK_PATH' 
+  ```
+
