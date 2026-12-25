@@ -6,7 +6,7 @@
 # Сборка
 Для сборки используйте команду `./make.sh installs` в контейнере. 
 
-Перед сборкой примените патчи из [foundation_bundlemanager_bundle_framework](github.com/Harmony-Oneir/oneir_patches/tree/main/foundation_bundlemanager_bundle_framework).
+Перед сборкой примените патчи из [foundation_bundlemanager_bundle_framework](https://github.com/Harmony-Oneir/oneir_patches/blob/main/foundation_bundlemanager_bundle_framework/).
 
 
 # Запуск
