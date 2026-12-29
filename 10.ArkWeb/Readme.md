@@ -35,3 +35,8 @@
 * Всё, что выше черты, — системная сторона. Её мы не трогаем, только добавляем в образ.
 
 Задача — реализовать свою `libarkweb_engine.so`.
+
+# Порядок действий 
+
+1. Сборка и проверка [oneir-wpe](https://github.com/Harmony-Oneir/oneir-wpe) под OpenHarmony (TODO)
+2. 
