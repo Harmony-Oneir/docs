@@ -39,4 +39,4 @@
 # Порядок действий 
 
 1. Сборка и проверка [oneir-wpe](https://github.com/Harmony-Oneir/oneir-wpe) под OpenHarmony (TODO)
-2. 
+2. Сборка `arkweb_system`
