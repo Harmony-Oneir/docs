@@ -13,8 +13,8 @@
 9. **`resource_management`** — библиотека для чтения ресурсов HAP файлов.
 10. **`bm`, `aa`** — консольные утилиты для работы с приложениями.
 11. **`ArkUI`** — фреймворк интерфейса.
-12. `ETS Runtime` — TODO
-13. `window_manager` — TODO
+12. `ETS Runtime` — виртуальная машина Ark, которая исполняет байт-код ArkTS 1.1 и JavaScript (`.abc`)
+13. `window_manager` — оконная подсистема OpenHarmony: клиентская библиотека окон для приложений (`libwm`), управление экранами (`DMS`), а в режиме сцен — `SceneSessionManager` внутри `SceneBoard` и служба-посредник `SessionManagerService` в `foundation`
 14. `SceneBoard`
 15. `NAPI` — TODO
 16. **`system_resources`** — системные ресурсы OpenHarmony: пакет `SystemResources.hap` (общие цвета, размеры, строки и иконки `$ohos:*` для всех приложений) и системные шрифты, без которых ArkUI не может отрисовать интерфейс.
