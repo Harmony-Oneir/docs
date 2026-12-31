@@ -87,12 +87,6 @@ hidumper -ls                 # RenderService, DisplayManagerService (4607)
 wm_probe display screens rsmatch
 ```
 
-
-
-
-
-
-
 ---
 
 # Ограничение: в QEMU окна не проверить
